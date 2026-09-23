@@ -29,7 +29,8 @@ class FieldVisitsState {
 }
 
 class FieldVisitsNotifier extends StateNotifier<FieldVisitsState> {
-  FieldVisitsNotifier(this._repo) : super(const FieldVisitsState(status: FieldVisitsLoadStatus.idle));
+  FieldVisitsNotifier(this._repo)
+    : super(const FieldVisitsState(status: FieldVisitsLoadStatus.idle));
 
   final FieldVisitsRepository _repo;
 
@@ -50,21 +51,25 @@ class FieldVisitsNotifier extends StateNotifier<FieldVisitsState> {
     }
   }
 
-  Future<({bool success, String? error, RecordVisitResponse? data})> recordVisit(
-    RecordVisitRequest request,
-  ) async {
+  Future<({bool success, String? error, RecordVisitResponse? data})>
+  recordVisit(RecordVisitRequest request) async {
     final response = await _repo.recordVisit(request);
     if (response.success && response.data != null) {
       await loadTodayVisits();
       return (success: true, error: null, data: response.data);
     }
-    return (success: false, error: response.error?.message ?? 'فشل تسجيل الزيارة', data: null);
+    return (
+      success: false,
+      error: response.error?.message ?? 'فشل تسجيل الزيارة',
+      data: null,
+    );
   }
 }
 
-final fieldVisitsProvider = StateNotifierProvider<FieldVisitsNotifier, FieldVisitsState>(
-  (ref) => FieldVisitsNotifier(ref.watch(fieldVisitsRepositoryProvider)),
-);
+final fieldVisitsProvider =
+    StateNotifierProvider<FieldVisitsNotifier, FieldVisitsState>(
+      (ref) => FieldVisitsNotifier(ref.watch(fieldVisitsRepositoryProvider)),
+    );
 
 enum VisitHistoryLoadStatus { idle, loading, success, error }
 
@@ -97,7 +102,8 @@ class VisitHistoryState {
 }
 
 class VisitHistoryNotifier extends StateNotifier<VisitHistoryState> {
-  VisitHistoryNotifier(this._repo) : super(const VisitHistoryState(status: VisitHistoryLoadStatus.idle));
+  VisitHistoryNotifier(this._repo)
+    : super(const VisitHistoryState(status: VisitHistoryLoadStatus.idle));
 
   final FieldVisitsRepository _repo;
 
@@ -120,6 +126,7 @@ class VisitHistoryNotifier extends StateNotifier<VisitHistoryState> {
   }
 }
 
-final visitHistoryProvider = StateNotifierProvider<VisitHistoryNotifier, VisitHistoryState>(
-  (ref) => VisitHistoryNotifier(ref.watch(fieldVisitsRepositoryProvider)),
-);
+final visitHistoryProvider =
+    StateNotifierProvider<VisitHistoryNotifier, VisitHistoryState>(
+      (ref) => VisitHistoryNotifier(ref.watch(fieldVisitsRepositoryProvider)),
+    );

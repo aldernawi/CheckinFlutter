@@ -13,7 +13,10 @@ void main() {
   });
 
   test('builds official identifier routes without legacy prefixes', () {
-    expect(ApiRoutes.requestApprove('request-1'), 'api/v1/requests/request-1/approve');
+    expect(
+      ApiRoutes.requestApprove('request-1'),
+      'api/v1/requests/request-1/approve',
+    );
     expect(ApiRoutes.visitEnd('visit-1'), 'api/v1/visits/visit-1/end');
     expect(ApiRoutes.authDevice('device-1'), 'api/v1/auth/devices/device-1');
   });

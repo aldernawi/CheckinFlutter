@@ -3,6 +3,7 @@ import 'package:checkin_flutter/features/auth/auth_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class ForgotPasswordPage extends ConsumerStatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -36,7 +37,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             const Text(
               'أدخل رقم هاتفك لإعادة تعيين كلمة المرور',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16, color: Color(0xFF6B7280)),
+              style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 24),
             TextField(
@@ -45,14 +46,16 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
               decoration: InputDecoration(
                 hintText: '09XXXXXXXX',
                 prefixIcon: const Icon(Icons.phone_outlined),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                  borderSide: const BorderSide(color: AppColors.inputBorder),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Color(0xFFDC2626)),
+                  borderSide: const BorderSide(color: AppColors.primary),
                 ),
               ),
             ),
@@ -61,13 +64,13 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD1FAE5),
+                  color: AppColors.successSoft,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Text(
                   'تم إرسال تعليمات إعادة التعيين إلى رقم هاتفك',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF10B981)),
+                  style: TextStyle(color: AppColors.successText),
                 ),
               ),
               const SizedBox(height: 16),
@@ -77,12 +80,21 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFDC2626),
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: AppColors.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 child: _isLoading
-                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          color: AppColors.surface,
+                          strokeWidth: 2,
+                        ),
+                      )
                     : const Text('إرسال'),
               ),
             ),
@@ -100,9 +112,14 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   Future<void> _submit() async {
     if (_phoneController.text.trim().isEmpty) return;
     setState(() => _isLoading = true);
-    final result = await ref.read(authRepositoryProvider).forgotPassword(_phoneController.text);
+    final result = await ref
+        .read(authRepositoryProvider)
+        .forgotPassword(_phoneController.text);
     if (mounted) {
-      setState(() {_isLoading = false; _success = result.success;});
+      setState(() {
+        _isLoading = false;
+        _success = result.success;
+      });
     }
   }
 }

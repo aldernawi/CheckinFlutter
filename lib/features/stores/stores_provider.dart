@@ -33,7 +33,8 @@ class StoresState {
 }
 
 class StoresNotifier extends StateNotifier<StoresState> {
-  StoresNotifier(this._repo) : super(const StoresState(status: StoresLoadStatus.idle));
+  StoresNotifier(this._repo)
+    : super(const StoresState(status: StoresLoadStatus.idle));
 
   final StoresRepository _repo;
 
@@ -105,13 +106,17 @@ class UnvisitedState {
 }
 
 class UnvisitedNotifier extends StateNotifier<UnvisitedState> {
-  UnvisitedNotifier(this._repo) : super(const UnvisitedState(status: UnvisitedLoadStatus.idle));
+  UnvisitedNotifier(this._repo)
+    : super(const UnvisitedState(status: UnvisitedLoadStatus.idle));
 
   final StoresRepository _repo;
 
   Future<void> loadUnvisited({int page = 1, int pageSize = 50}) async {
     state = state.copyWith(status: UnvisitedLoadStatus.loading);
-    final response = await _repo.getUnvisitedStores(page: page, pageSize: pageSize);
+    final response = await _repo.getUnvisitedStores(
+      page: page,
+      pageSize: pageSize,
+    );
 
     if (response.success && response.data != null) {
       state = state.copyWith(
@@ -122,15 +127,17 @@ class UnvisitedNotifier extends StateNotifier<UnvisitedState> {
     } else {
       state = state.copyWith(
         status: UnvisitedLoadStatus.error,
-        errorMessage: response.error?.message ?? 'فشل تحميل المحلات غير المُزار',
+        errorMessage:
+            response.error?.message ?? 'فشل تحميل المحلات غير المُزار',
       );
     }
   }
 }
 
-final unvisitedStoresProvider = StateNotifierProvider<UnvisitedNotifier, UnvisitedState>(
-  (ref) => UnvisitedNotifier(ref.watch(storesRepositoryProvider)),
-);
+final unvisitedStoresProvider =
+    StateNotifierProvider<UnvisitedNotifier, UnvisitedState>(
+      (ref) => UnvisitedNotifier(ref.watch(storesRepositoryProvider)),
+    );
 
 enum StoreDetailsLoadStatus { idle, loading, success, error }
 
@@ -163,7 +170,8 @@ class StoreDetailsState {
 }
 
 class StoreDetailsNotifier extends StateNotifier<StoreDetailsState> {
-  StoreDetailsNotifier(this._repo) : super(const StoreDetailsState(status: StoreDetailsLoadStatus.idle));
+  StoreDetailsNotifier(this._repo)
+    : super(const StoreDetailsState(status: StoreDetailsLoadStatus.idle));
 
   final StoresRepository _repo;
 
@@ -190,6 +198,7 @@ class StoreDetailsNotifier extends StateNotifier<StoreDetailsState> {
   }
 }
 
-final storeDetailsProvider = StateNotifierProvider<StoreDetailsNotifier, StoreDetailsState>(
-  (ref) => StoreDetailsNotifier(ref.watch(storesRepositoryProvider)),
-);
+final storeDetailsProvider =
+    StateNotifierProvider<StoreDetailsNotifier, StoreDetailsState>(
+      (ref) => StoreDetailsNotifier(ref.watch(storesRepositoryProvider)),
+    );

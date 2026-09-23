@@ -106,11 +106,16 @@ class TeamAttendanceResponse {
           ? DateTime.tryParse(json['date'] as String) ?? DateTime.now()
           : DateTime.now(),
       summary: json['summary'] != null
-          ? TeamAttendanceSummary.fromJson(json['summary'] as Map<String, dynamic>)
+          ? TeamAttendanceSummary.fromJson(
+              json['summary'] as Map<String, dynamic>,
+            )
           : TeamAttendanceSummary(),
-      items: (json['items'] as List?)
-              ?.map((e) =>
-                  TeamMemberAttendanceDto.fromJson(e as Map<String, dynamic>))
+      items:
+          (json['items'] as List?)
+              ?.map(
+                (e) =>
+                    TeamMemberAttendanceDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       totalCount: json['totalCount'] as int? ?? 0,
@@ -187,8 +192,11 @@ class PendingRequestsResponse {
 
   factory PendingRequestsResponse.fromJson(Map<String, dynamic> json) {
     return PendingRequestsResponse(
-      items: (json['items'] as List?)
-              ?.map((e) => PendingRequestDto.fromJson(e as Map<String, dynamic>))
+      items:
+          (json['items'] as List?)
+              ?.map(
+                (e) => PendingRequestDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       totalCount: json['totalCount'] as int? ?? 0,
@@ -203,7 +211,7 @@ class ApproveRejectRequest {
   final String? rejectionReason;
 
   Map<String, dynamic> toJson() => {
-        'notes': notes,
-        'rejectionReason': rejectionReason,
-      };
+    'notes': notes,
+    'rejectionReason': rejectionReason,
+  };
 }

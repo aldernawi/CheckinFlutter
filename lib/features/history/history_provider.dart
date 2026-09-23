@@ -37,13 +37,22 @@ class HistoryState {
 }
 
 class HistoryNotifier extends StateNotifier<HistoryState> {
-  HistoryNotifier(this._repo) : super(const HistoryState(status: HistoryLoadStatus.idle));
+  HistoryNotifier(this._repo)
+    : super(const HistoryState(status: HistoryLoadStatus.idle));
 
   final HistoryRepository _repo;
 
-  Future<void> loadHistory({int page = 1, DateTime? fromDate, DateTime? toDate}) async {
+  Future<void> loadHistory({
+    int page = 1,
+    DateTime? fromDate,
+    DateTime? toDate,
+  }) async {
     state = state.copyWith(status: HistoryLoadStatus.loading);
-    final response = await _repo.getHistory(page: page, fromDate: fromDate, toDate: toDate);
+    final response = await _repo.getHistory(
+      page: page,
+      fromDate: fromDate,
+      toDate: toDate,
+    );
 
     if (response.success && response.data != null) {
       state = state.copyWith(

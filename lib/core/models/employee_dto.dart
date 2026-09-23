@@ -54,9 +54,8 @@ class EmployeeDto {
       shift: json['shift'] is Map<String, dynamic>
           ? ShiftInfoDto.fromJson(json['shift'] as Map<String, dynamic>)
           : null,
-      roles: (json['roles'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
+      roles:
+          (json['roles'] as List<dynamic>?)?.map((e) => e as String).toList() ??
           [],
       canWorkRemote: json['canWorkRemote'] as bool? ?? false,
       profilePicture: json['profilePicture'] as String?,
@@ -66,23 +65,23 @@ class EmployeeDto {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'employeeNumber': employeeNumber,
-        'fullName': fullName,
-        'fullNameAr': fullNameAr,
-        'email': email,
-        'phone': phone,
-        'jobTitle': jobTitle,
-        'hireDate': hireDate,
-        'branch': branch?.toJson(),
-        'department': department?.toJson(),
-        'shift': shift?.toJson(),
-        'roles': roles,
-        'canWorkRemote': canWorkRemote,
-        'profilePicture': profilePicture,
-        'isActive': isActive,
-        'employeeType': employeeType,
-      };
+    'id': id,
+    'employeeNumber': employeeNumber,
+    'fullName': fullName,
+    'fullNameAr': fullNameAr,
+    'email': email,
+    'phone': phone,
+    'jobTitle': jobTitle,
+    'hireDate': hireDate,
+    'branch': branch?.toJson(),
+    'department': department?.toJson(),
+    'shift': shift?.toJson(),
+    'roles': roles,
+    'canWorkRemote': canWorkRemote,
+    'profilePicture': profilePicture,
+    'isActive': isActive,
+    'employeeType': employeeType,
+  };
 }
 
 class BranchDto {
@@ -146,6 +145,11 @@ class ShiftInfoDto {
     );
   }
 
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'name': name, 'nameAr': nameAr, 'startTime': startTime, 'endTime': endTime};
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'nameAr': nameAr,
+    'startTime': startTime,
+    'endTime': endTime,
+  };
 }

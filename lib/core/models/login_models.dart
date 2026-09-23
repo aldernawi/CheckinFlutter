@@ -16,12 +16,12 @@ class LoginRequest {
   final String deviceType;
 
   Map<String, dynamic> toJson() => {
-        'phone': phone,
-        'password': password,
-        'deviceId': deviceId,
-        'deviceName': deviceName,
-        'deviceType': deviceType,
-      };
+    'phone': phone,
+    'password': password,
+    'deviceId': deviceId,
+    'deviceName': deviceName,
+    'deviceType': deviceType,
+  };
 }
 
 class LoginResponse {
@@ -44,12 +44,7 @@ class LoginResponse {
       expiresIn: json['expiresIn'] as int? ?? 0,
       employee: json['employee'] is Map<String, dynamic>
           ? EmployeeDto.fromJson(json['employee'] as Map<String, dynamic>)
-          : EmployeeDto(
-              id: '',
-              employeeNumber: '',
-              fullName: '',
-              phone: '',
-            ),
+          : EmployeeDto(id: '', employeeNumber: '', fullName: '', phone: ''),
     );
   }
 }

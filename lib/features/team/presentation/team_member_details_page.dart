@@ -2,6 +2,7 @@ import 'package:checkin_flutter/core/models/team_models.dart';
 import 'package:checkin_flutter/features/team/team_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class TeamMemberDetailsPage extends ConsumerStatefulWidget {
   const TeamMemberDetailsPage({
@@ -56,11 +57,11 @@ class _TeamMemberDetailsPageState extends ConsumerState<TeamMemberDetailsPage> {
                     children: [
                       const CircleAvatar(
                         radius: 40,
-                        backgroundColor: Color(0xFFDC2626),
+                        backgroundColor: AppColors.primary,
                         child: Icon(
                           Icons.person,
                           size: 40,
-                          color: Colors.white,
+                          color: AppColors.surface,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -73,7 +74,7 @@ class _TeamMemberDetailsPageState extends ConsumerState<TeamMemberDetailsPage> {
                       ),
                       Text(
                         member.employeeNumber,
-                        style: const TextStyle(color: Color(0xFF6B7280)),
+                        style: const TextStyle(color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -125,7 +126,10 @@ class _TeamMemberDetailsPageState extends ConsumerState<TeamMemberDetailsPage> {
     child: Row(
       children: [
         Expanded(
-          child: Text(label, style: const TextStyle(color: Color(0xFF6B7280))),
+          child: Text(
+            label,
+            style: const TextStyle(color: AppColors.textSecondary),
+          ),
         ),
         Expanded(
           child: Text(

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class CheckInPage extends ConsumerStatefulWidget {
   const CheckInPage({super.key});
@@ -70,8 +71,8 @@ class _CheckInPageState extends ConsumerState<CheckInPage> {
               height: 120,
               decoration: BoxDecoration(
                 color: _isWithinRange
-                    ? const Color(0xFFD1FAE5)
-                    : const Color(0xFFF3F4F6),
+                    ? AppColors.successSoft
+                    : AppColors.background,
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -79,9 +80,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage> {
                     ? Icons.location_searching
                     : (_isWithinRange ? Icons.check : Icons.location_off),
                 size: 48,
-                color: _isWithinRange
-                    ? const Color(0xFF10B981)
-                    : const Color(0xFF9CA3AF),
+                color: _isWithinRange ? AppColors.success : AppColors.disabled,
               ),
             ),
             const SizedBox(height: 24),
@@ -91,13 +90,13 @@ class _CheckInPageState extends ConsumerState<CheckInPage> {
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: _isWithinRange
-                    ? const Color(0xFF10B981)
-                    : const Color(0xFF6B7280),
+                    ? AppColors.successText
+                    : AppColors.textSecondary,
               ),
             ),
             const Spacer(),
             if (_isLocating)
-              const CircularProgressIndicator(color: Color(0xFFDC2626))
+              const CircularProgressIndicator(color: AppColors.primary)
             else
               SizedBox(
                 width: double.infinity,
@@ -105,9 +104,9 @@ class _CheckInPageState extends ConsumerState<CheckInPage> {
                 child: ElevatedButton(
                   onPressed: _isSubmitting || !_isWithinRange ? null : _checkIn,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10B981),
-                    foregroundColor: Colors.white,
-                    disabledBackgroundColor: const Color(0xFFD1D5DB),
+                    backgroundColor: AppColors.success,
+                    foregroundColor: AppColors.surface,
+                    disabledBackgroundColor: AppColors.border,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -117,7 +116,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage> {
                           height: 24,
                           width: 24,
                           child: CircularProgressIndicator(
-                            color: Colors.white,
+                            color: AppColors.surface,
                             strokeWidth: 2,
                           ),
                         )

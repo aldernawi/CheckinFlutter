@@ -3,6 +3,7 @@ import 'package:checkin_flutter/features/stores/stores_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class StoresMapPage extends ConsumerStatefulWidget {
   const StoresMapPage({super.key});
@@ -48,7 +49,10 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
             position: LatLng(store.latitude, store.longitude),
             infoWindow: InfoWindow(
               title: store.displayName,
-              snippet: [store.city, store.ownerPhone1].whereType<String>().join(' - '),
+              snippet: [
+                store.city,
+                store.ownerPhone1,
+              ].whereType<String>().join(' - '),
             ),
             icon: BitmapDescriptor.defaultMarkerWithHue(color),
           );
@@ -79,9 +83,7 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
       northeast: LatLng(maxLat, maxLng),
     );
 
-    _mapController?.animateCamera(
-      CameraUpdate.newLatLngBounds(bounds, 50),
-    );
+    _mapController?.animateCamera(CameraUpdate.newLatLngBounds(bounds, 50));
   }
 
   Future<void> _refresh() async {
@@ -95,7 +97,7 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
         title: const Text('خريطة المحلات'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
+            icon: const Icon(Icons.refresh, color: AppColors.surface),
             onPressed: _refresh,
           ),
         ],
@@ -122,13 +124,16 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
             right: 16,
             child: Card(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _buildLegendDot(const Color(0xFF10B981), 'تمت الزيارة'),
+                    _buildLegendDot(AppColors.success, 'تمت الزيارة'),
                     const SizedBox(width: 12),
-                    _buildLegendDot(const Color(0xFFEF4444), 'لم تُزر'),
+                    _buildLegendDot(AppColors.danger, 'لم تُزر'),
                   ],
                 ),
               ),
@@ -141,7 +146,7 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
             right: 0,
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.1),
@@ -153,9 +158,17 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  _buildStat('إجمالي المحلات', '$_totalStores', const Color(0xFFDC2626)),
-                  _buildStat('تمت زيارتها اليوم', '$_visitedToday', const Color(0xFF10B981)),
-                  _buildStat('لم تُزر', '$_unvisitedCount', const Color(0xFFF59E0B)),
+                  _buildStat(
+                    'إجمالي المحلات',
+                    '$_totalStores',
+                    AppColors.primary,
+                  ),
+                  _buildStat(
+                    'تمت زيارتها اليوم',
+                    '$_visitedToday',
+                    AppColors.success,
+                  ),
+                  _buildStat('لم تُزر', '$_unvisitedCount', AppColors.warning),
                 ],
               ),
             ),
@@ -171,7 +184,7 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CircularProgressIndicator(color: Color(0xFFDC2626)),
+                        CircularProgressIndicator(color: AppColors.primary),
                         SizedBox(height: 16),
                         Text('جاري تحميل الخريطة...'),
                       ],
@@ -189,7 +202,11 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
         const SizedBox(width: 4),
         Text(label, style: const TextStyle(fontSize: 12)),
       ],
@@ -200,8 +217,22 @@ class _StoresMapPageState extends ConsumerState<StoresMapPage> {
     return Expanded(
       child: Column(
         children: [
-          Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color)),
-          Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280)), textAlign: TextAlign.center),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.semanticText(color),
+            ),
+          ),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
+            ),
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );

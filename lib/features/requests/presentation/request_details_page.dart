@@ -4,6 +4,7 @@ import 'package:checkin_flutter/features/requests/requests_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class RequestDetailsPage extends ConsumerWidget {
   const RequestDetailsPage({required this.requestId, super.key});
@@ -71,8 +72,8 @@ class RequestDetailsPage extends ConsumerWidget {
                           }
                         },
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFFEF4444),
-                          side: const BorderSide(color: Color(0xFFEF4444)),
+                          foregroundColor: AppColors.danger,
+                          side: const BorderSide(color: AppColors.danger),
                         ),
                         child: const Text('إلغاء الطلب'),
                       ),
@@ -102,7 +103,7 @@ class RequestDetailsPage extends ConsumerWidget {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
-              color: color,
+              color: AppColors.semanticText(color),
             ),
           ),
         ],
@@ -120,7 +121,10 @@ class RequestDetailsPage extends ConsumerWidget {
             width: 100,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
           Expanded(
@@ -137,13 +141,13 @@ class RequestDetailsPage extends ConsumerWidget {
   Color _getStatusColor(RequestStatus status) {
     switch (status) {
       case RequestStatus.pending:
-        return const Color(0xFFF59E0B);
+        return AppColors.warning;
       case RequestStatus.approved:
-        return const Color(0xFF10B981);
+        return AppColors.success;
       case RequestStatus.rejected:
-        return const Color(0xFFEF4444);
+        return AppColors.danger;
       case RequestStatus.cancelled:
-        return const Color(0xFF9CA3AF);
+        return AppColors.disabled;
     }
   }
 

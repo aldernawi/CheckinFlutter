@@ -1,6 +1,7 @@
 import 'package:checkin_flutter/features/profile/profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class ChangePasswordPage extends ConsumerStatefulWidget {
   const ChangePasswordPage({super.key});
@@ -33,14 +34,29 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildField(_currentController, 'كلمة المرور الحالية', obscureText: true),
+            _buildField(
+              _currentController,
+              'كلمة المرور الحالية',
+              obscureText: true,
+            ),
             const SizedBox(height: 16),
-            _buildField(_newController, 'كلمة المرور الجديدة', obscureText: true),
+            _buildField(
+              _newController,
+              'كلمة المرور الجديدة',
+              obscureText: true,
+            ),
             const SizedBox(height: 16),
-            _buildField(_confirmController, 'تأكيد كلمة المرور', obscureText: true),
+            _buildField(
+              _confirmController,
+              'تأكيد كلمة المرور',
+              obscureText: true,
+            ),
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Text(_error!, style: const TextStyle(color: Color(0xFFEF4444))),
+              Text(
+                _error!,
+                style: const TextStyle(color: AppColors.dangerText),
+              ),
             ],
             const SizedBox(height: 24),
             SizedBox(
@@ -48,12 +64,21 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFDC2626),
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: AppColors.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 child: _isLoading
-                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          color: AppColors.surface,
+                          strokeWidth: 2,
+                        ),
+                      )
                     : const Text('حفظ'),
               ),
             ),
@@ -63,7 +88,11 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
     );
   }
 
-  Widget _buildField(TextEditingController controller, String hint, {bool obscureText = false}) {
+  Widget _buildField(
+    TextEditingController controller,
+    String hint, {
+    bool obscureText = false,
+  }) {
     return TextField(
       controller: controller,
       obscureText: obscureText,
@@ -71,8 +100,14 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
         hintText: hint,
         prefixIcon: const Icon(Icons.lock_outline),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFDC2626))),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.inputBorder),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.primary),
+        ),
       ),
     );
   }
@@ -82,16 +117,23 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
       setState(() => _error = 'كلمتا المرور غير متطابقتين');
       return;
     }
-    setState(() {_isLoading = true; _error = null;});
-    final result = await ref.read(profileProvider.notifier).changePassword(
-      currentPassword: _currentController.text,
-      newPassword: _newController.text,
-      confirmPassword: _confirmController.text,
-    );
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+    final result = await ref
+        .read(profileProvider.notifier)
+        .changePassword(
+          currentPassword: _currentController.text,
+          newPassword: _newController.text,
+          confirmPassword: _confirmController.text,
+        );
     if (mounted) {
       setState(() => _isLoading = false);
       if (result.success) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تم تغيير كلمة المرور بنجاح')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تم تغيير كلمة المرور بنجاح')),
+        );
         Navigator.of(context).pop();
       } else {
         setState(() => _error = result.error);

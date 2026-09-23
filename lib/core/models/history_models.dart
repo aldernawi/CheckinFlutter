@@ -78,16 +78,20 @@ class AttendanceRecordDto {
       overtimeMinutes: json['overtimeMinutes'] as int? ?? 0,
       earlyDepartureMinutes: json['earlyDepartureMinutes'] as int? ?? 0,
       checkInLocation: json['checkInLocation'] != null
-          ? LocationDto.fromJson(json['checkInLocation'] as Map<String, dynamic>)
+          ? LocationDto.fromJson(
+              json['checkInLocation'] as Map<String, dynamic>,
+            )
           : null,
       checkOutLocation: json['checkOutLocation'] != null
-          ? LocationDto.fromJson(json['checkOutLocation'] as Map<String, dynamic>)
+          ? LocationDto.fromJson(
+              json['checkOutLocation'] as Map<String, dynamic>,
+            )
           : null,
       flags: (json['flags'] as List?)?.map((e) => e as String).toList() ?? [],
       notes: json['notes'] as String?,
       isOfflineRecord: json['isOfflineRecord'] as bool? ?? false,
-      offlineReviewStatus: OfflineReviewStatus
-          .values[json['offlineReviewStatus'] as int? ?? 0],
+      offlineReviewStatus:
+          OfflineReviewStatus.values[json['offlineReviewStatus'] as int? ?? 0],
       reviewNotes: json['reviewNotes'] as String?,
       reviewedAt: json['reviewedAt'] != null
           ? DateTime.tryParse(json['reviewedAt'] as String)
@@ -111,9 +115,11 @@ class AttendanceHistoryResponse {
 
   factory AttendanceHistoryResponse.fromJson(Map<String, dynamic> json) {
     return AttendanceHistoryResponse(
-      items: (json['items'] as List?)
-              ?.map((e) =>
-                  AttendanceRecordDto.fromJson(e as Map<String, dynamic>))
+      items:
+          (json['items'] as List?)
+              ?.map(
+                (e) => AttendanceRecordDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       totalCount: json['totalCount'] as int? ?? 0,

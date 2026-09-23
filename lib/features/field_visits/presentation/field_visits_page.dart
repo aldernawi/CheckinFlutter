@@ -3,6 +3,7 @@ import 'package:checkin_flutter/features/field_visits/field_visits_provider.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class FieldVisitsPage extends ConsumerStatefulWidget {
   const FieldVisitsPage({super.key});
@@ -27,13 +28,13 @@ class _FieldVisitsPageState extends ConsumerState<FieldVisitsPage> {
   Color _statusColor(FieldVisitListItemDto v) {
     switch (v.status) {
       case 1:
-        return const Color(0xFF10B981);
+        return AppColors.success;
       case 2:
-        return const Color(0xFFF59E0B);
+        return AppColors.warning;
       case 3:
-        return const Color(0xFFEF4444);
+        return AppColors.danger;
       default:
-        return const Color(0xFF6B7280);
+        return AppColors.textSecondary;
     }
   }
 
@@ -57,44 +58,55 @@ class _FieldVisitsPageState extends ConsumerState<FieldVisitsPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('زيارات اليوم')),
       body: state.status == FieldVisitsLoadStatus.loading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFFDC2626)))
+          ? const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            )
           : state.status == FieldVisitsLoadStatus.error
-              ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.error_outline, size: 48, color: Color(0xFFEF4444)),
-                      const SizedBox(height: 8),
-                      Text(state.errorMessage ?? 'حدث خطأ'),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: () => ref.read(fieldVisitsProvider.notifier).loadTodayVisits(),
-                        child: const Text('إعادة المحاولة'),
-                      ),
-                    ],
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: AppColors.danger,
                   ),
-                )
-              : RefreshIndicator(
-                  onRefresh: () => ref.read(fieldVisitsProvider.notifier).loadTodayVisits(),
-                  child: Column(
-                    children: [
-                      if (state.summary != null) _buildSummaryCard(state.summary!),
-                      Expanded(
-                        child: state.summary == null || state.summary!.visits.isEmpty
-                            ? const Center(child: Text('لا توجد زيارات اليوم'))
-                            : ListView.builder(
-                                padding: const EdgeInsets.all(16),
-                                itemCount: state.summary!.visits.length,
-                                itemBuilder: (context, index) => _buildVisitCard(state.summary!.visits[index]),
-                              ),
-                      ),
-                    ],
+                  const SizedBox(height: 8),
+                  Text(state.errorMessage ?? 'حدث خطأ'),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => ref
+                        .read(fieldVisitsProvider.notifier)
+                        .loadTodayVisits(),
+                    child: const Text('إعادة المحاولة'),
                   ),
-                ),
+                ],
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: () =>
+                  ref.read(fieldVisitsProvider.notifier).loadTodayVisits(),
+              child: Column(
+                children: [
+                  if (state.summary != null) _buildSummaryCard(state.summary!),
+                  Expanded(
+                    child:
+                        state.summary == null || state.summary!.visits.isEmpty
+                        ? const Center(child: Text('لا توجد زيارات اليوم'))
+                        : ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: state.summary!.visits.length,
+                            itemBuilder: (context, index) =>
+                                _buildVisitCard(state.summary!.visits[index]),
+                          ),
+                  ),
+                ],
+              ),
+            ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/stores'),
-        backgroundColor: const Color(0xFFDC2626),
-        child: const Icon(Icons.add, color: Colors.white),
+        backgroundColor: AppColors.primary,
+        child: const Icon(Icons.add, color: AppColors.surface),
       ),
     );
   }
@@ -110,16 +122,29 @@ class _FieldVisitsPageState extends ConsumerState<FieldVisitsPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('ملخص اليوم', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const Text(
+                  'ملخص اليوم',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
-                    color: met ? const Color(0xFFD1FAE5) : const Color(0xFFFEF3C7),
+                    color: met ? AppColors.successSoft : AppColors.warningSoft,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    met ? 'تحقق الحد الأدنى' : 'متبقي ${s.remainingVisits} زيارة',
-                    style: TextStyle(color: met ? const Color(0xFF10B981) : const Color(0xFFF59E0B), fontWeight: FontWeight.w600),
+                    met
+                        ? 'تحقق الحد الأدنى'
+                        : 'متبقي ${s.remainingVisits} زيارة',
+                    style: TextStyle(
+                      color: met
+                          ? AppColors.successText
+                          : AppColors.warningText,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -127,9 +152,21 @@ class _FieldVisitsPageState extends ConsumerState<FieldVisitsPage> {
             const SizedBox(height: 16),
             Row(
               children: [
-                _buildStat('إجمالي الزيارات', '${s.totalVisits}', const Color(0xFFDC2626)),
-                _buildStat('الحد الأدنى', '${s.minRequiredVisits}', const Color(0xFF3B82F6)),
-                _buildStat('المتبقي', '${s.remainingVisits}', const Color(0xFFF59E0B)),
+                _buildStat(
+                  'إجمالي الزيارات',
+                  '${s.totalVisits}',
+                  AppColors.primary,
+                ),
+                _buildStat(
+                  'الحد الأدنى',
+                  '${s.minRequiredVisits}',
+                  AppColors.info,
+                ),
+                _buildStat(
+                  'المتبقي',
+                  '${s.remainingVisits}',
+                  AppColors.warning,
+                ),
               ],
             ),
           ],
@@ -142,8 +179,21 @@ class _FieldVisitsPageState extends ConsumerState<FieldVisitsPage> {
     return Expanded(
       child: Column(
         children: [
-          Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: color)),
-          Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280))),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: AppColors.semanticText(color),
+            ),
+          ),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
+            ),
+          ),
         ],
       ),
     );
@@ -161,22 +211,43 @@ class _FieldVisitsPageState extends ConsumerState<FieldVisitsPage> {
         ),
         title: Row(
           children: [
-            Text(v.storeDisplayName, style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text(
+              v.storeDisplayName,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
             if (v.isFirstVisitOfDay) ...[
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                decoration: BoxDecoration(color: const Color(0xFFD1FAE5), borderRadius: BorderRadius.circular(4)),
-                child: const Text('أول زيارة', style: TextStyle(color: Color(0xFF10B981), fontSize: 10)),
+                decoration: BoxDecoration(
+                  color: AppColors.successSoft,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: const Text(
+                  'أول زيارة',
+                  style: TextStyle(color: AppColors.successText, fontSize: 10),
+                ),
               ),
             ],
           ],
         ),
-        subtitle: Text('الوقت: ${_formatTime(v.checkInTime)} - المدة: ${v.durationMinutes ?? 0} د - المسافة: ${v.distanceFromStore}م'),
+        subtitle: Text(
+          'الوقت: ${_formatTime(v.checkInTime)} - المدة: ${v.durationMinutes ?? 0} د - المسافة: ${v.distanceFromStore}م',
+        ),
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(4)),
-          child: Text(_statusText(v), style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600)),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Text(
+            _statusText(v),
+            style: TextStyle(
+              color: AppColors.semanticText(color),
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'package:checkin_flutter/core/models/device_models.dart';
 import 'package:checkin_flutter/features/profile/profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class EditProfilePage extends ConsumerStatefulWidget {
   const EditProfilePage({super.key});
@@ -82,8 +83,12 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                 children: [
                   const CircleAvatar(
                     radius: 50,
-                    backgroundColor: Color(0xFFDC2626),
-                    child: Icon(Icons.person, size: 50, color: Colors.white),
+                    backgroundColor: AppColors.primary,
+                    child: Icon(
+                      Icons.person,
+                      size: 50,
+                      color: AppColors.surface,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   _field(
@@ -117,15 +122,15 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                     child: ElevatedButton(
                       onPressed: state.isSaving ? null : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFDC2626),
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: AppColors.surface,
                       ),
                       child: state.isSaving
                           ? const SizedBox(
                               height: 20,
                               width: 20,
                               child: CircularProgressIndicator(
-                                color: Colors.white,
+                                color: AppColors.surface,
                                 strokeWidth: 2,
                               ),
                             )

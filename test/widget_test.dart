@@ -4,9 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('App widget tree builds', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(child: CheckinApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: CheckinApp()));
 
     // Just verify it builds without throwing - don't pumpAndSettle
     // since platform channels (secure storage) aren't available in unit tests

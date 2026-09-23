@@ -4,6 +4,7 @@ import 'package:checkin_flutter/features/auth/login_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -28,7 +29,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final state = ref.watch(loginProvider);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -42,7 +43,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 'Checkin',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                  color: const Color(0xFFDC2626),
+                  color: AppColors.primary,
                   fontWeight: FontWeight.w800,
                   fontSize: 42,
                 ),
@@ -52,7 +53,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 'نظام الحضور والانصراف',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF6B7280),
+                  color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 48),
@@ -64,7 +65,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               Text(
                 'سجل دخولك للمتابعة',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF6B7280),
+                  color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 24),
@@ -102,15 +103,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF2F2),
-                    border: Border.all(color: const Color(0xFFEF4444)),
+                    color: AppColors.dangerSoft,
+                    border: Border.all(color: AppColors.danger),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     state.errorMessage ?? '',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      color: Color(0xFFEF4444),
+                      color: AppColors.dangerText,
                       fontSize: 13,
                     ),
                   ),
@@ -124,7 +125,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   child: const Text(
                     'نسيت كلمة المرور؟',
                     style: TextStyle(
-                      color: Color(0xFFDC2626),
+                      color: AppColors.primary,
                       decoration: TextDecoration.underline,
                     ),
                   ),
@@ -138,8 +139,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ? null
                       : _handleLogin,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFDC2626),
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.surface,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -149,7 +150,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           height: 24,
                           width: 24,
                           child: CircularProgressIndicator(
-                            color: Colors.white,
+                            color: AppColors.surface,
                             strokeWidth: 2,
                           ),
                         )
@@ -172,7 +173,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     child: const Text(
                       'سجل كمندوب',
                       style: TextStyle(
-                        color: Color(0xFFDC2626),
+                        color: AppColors.primary,
                         fontWeight: FontWeight.bold,
                         decoration: TextDecoration.underline,
                       ),
@@ -194,7 +195,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     child: const Text(
                       'سياسة الخصوصية',
                       style: TextStyle(
-                        color: Color(0xFFDC2626),
+                        color: AppColors.primary,
                         decoration: TextDecoration.underline,
                       ),
                     ),
@@ -205,7 +206,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     child: const Text(
                       'شروط الاستخدام',
                       style: TextStyle(
-                        color: Color(0xFFDC2626),
+                        color: AppColors.primary,
                         decoration: TextDecoration.underline,
                       ),
                     ),
@@ -227,7 +228,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         text,
         style: const TextStyle(
           fontSize: 13,
-          color: Color(0xFF6B7280),
+          color: AppColors.textSecondary,
           fontWeight: FontWeight.w500,
         ),
       ),
@@ -245,13 +246,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: AppColors.inputBorder),
         borderRadius: BorderRadius.circular(12),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: const Color(0xFF9CA3AF)),
+          Icon(icon, size: 20, color: AppColors.disabled),
           const SizedBox(width: 12),
           Expanded(
             child: TextField(

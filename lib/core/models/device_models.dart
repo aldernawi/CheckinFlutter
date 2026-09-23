@@ -53,7 +53,8 @@ class DevicesListResponse {
 
   factory DevicesListResponse.fromJson(Map<String, dynamic> json) {
     return DevicesListResponse(
-      devices: (json['devices'] as List?)
+      devices:
+          (json['devices'] as List?)
               ?.map((e) => DeviceDto.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
@@ -82,14 +83,14 @@ class RegisterDeviceRequest {
   final String? fcmToken;
 
   Map<String, dynamic> toJson() => {
-        'deviceId': deviceId,
-        'deviceName': deviceName,
-        'deviceType': deviceType,
-        'operatingSystem': operatingSystem,
-        'osVersion': osVersion,
-        'appVersion': appVersion,
-        'fcmToken': fcmToken,
-      };
+    'deviceId': deviceId,
+    'deviceName': deviceName,
+    'deviceType': deviceType,
+    'operatingSystem': operatingSystem,
+    'osVersion': osVersion,
+    'appVersion': appVersion,
+    'fcmToken': fcmToken,
+  };
 }
 
 class ChangePasswordRequest {
@@ -104,13 +105,18 @@ class ChangePasswordRequest {
   final String confirmPassword;
 
   Map<String, dynamic> toJson() => {
-        'currentPassword': currentPassword,
-        'newPassword': newPassword,
-        'confirmPassword': confirmPassword,
-      };
+    'currentPassword': currentPassword,
+    'newPassword': newPassword,
+    'confirmPassword': confirmPassword,
+  };
 }
 
-enum AccountDeletionReason { resignation, noLongerNeeded, privacyConcerns, other }
+enum AccountDeletionReason {
+  resignation,
+  noLongerNeeded,
+  privacyConcerns,
+  other,
+}
 
 class DeleteAccountRequest {
   DeleteAccountRequest({
@@ -124,10 +130,10 @@ class DeleteAccountRequest {
   final String? feedback;
 
   Map<String, dynamic> toJson() => {
-        'password': password,
-        'reason': reason.index + 1,
-        'feedback': feedback,
-      };
+    'password': password,
+    'reason': reason.index + 1,
+    'feedback': feedback,
+  };
 }
 
 class UpdateProfileRequest {
@@ -146,12 +152,12 @@ class UpdateProfileRequest {
   final String? profilePicture;
 
   Map<String, dynamic> toJson() => {
-        'fullName': fullName,
-        'fullNameAr': fullNameAr,
-        'phone': phone,
-        'email': email,
-        'profilePicture': profilePicture,
-      };
+    'fullName': fullName,
+    'fullNameAr': fullNameAr,
+    'phone': phone,
+    'email': email,
+    'profilePicture': profilePicture,
+  };
 }
 
 class CalendarDayDto {
@@ -190,7 +196,11 @@ class CalendarDayDto {
 }
 
 class CalendarResponse {
-  CalendarResponse({required this.days, required this.month, required this.year});
+  CalendarResponse({
+    required this.days,
+    required this.month,
+    required this.year,
+  });
 
   final List<CalendarDayDto> days;
   final int month;
@@ -198,7 +208,8 @@ class CalendarResponse {
 
   factory CalendarResponse.fromJson(Map<String, dynamic> json) {
     return CalendarResponse(
-      days: (json['days'] as List?)
+      days:
+          (json['days'] as List?)
               ?.map((e) => CalendarDayDto.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],

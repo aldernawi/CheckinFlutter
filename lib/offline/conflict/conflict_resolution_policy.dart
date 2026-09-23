@@ -1,8 +1,4 @@
-enum ConflictResolutionPolicy {
-  clientWins,
-  serverWins,
-  manualReview,
-}
+enum ConflictResolutionPolicy { clientWins, serverWins, manualReview }
 
 class ConflictResolutionMatrix {
   const ConflictResolutionMatrix._();

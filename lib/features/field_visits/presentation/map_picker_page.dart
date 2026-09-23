@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class MapPickerPage extends StatefulWidget {
   const MapPickerPage({super.key, this.initialLat, this.initialLng});
@@ -50,9 +51,7 @@ class _MapPickerPageState extends State<MapPickerPage> {
     _lat = position.latitude;
     _lng = position.longitude;
     _updateMarker();
-    _mapController?.animateCamera(
-      CameraUpdate.newLatLng(position),
-    );
+    _mapController?.animateCamera(CameraUpdate.newLatLng(position));
   }
 
   void _confirmLocation() {
@@ -72,7 +71,7 @@ class _MapPickerPageState extends State<MapPickerPage> {
         title: const Text('تحديد الموقع على الخريطة'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.check_circle, color: Colors.white),
+            icon: const Icon(Icons.check_circle, color: AppColors.surface),
             onPressed: _confirmLocation,
             tooltip: 'تأكيد',
           ),
@@ -101,7 +100,7 @@ class _MapPickerPageState extends State<MapPickerPage> {
             right: 0,
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.1),
@@ -117,11 +116,18 @@ class _MapPickerPageState extends State<MapPickerPage> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.location_on, size: 20, color: Color(0xFFDC2626)),
+                      const Icon(
+                        Icons.location_on,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
                       const SizedBox(width: 8),
                       const Text(
                         'الإحداثيات المحددة',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
                       ),
                     ],
                   ),
@@ -132,8 +138,17 @@ class _MapPickerPageState extends State<MapPickerPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('خط العرض', style: TextStyle(fontSize: 11, color: Color(0xFF6B7280))),
-                            Text(_lat.toStringAsFixed(6), style: const TextStyle(fontSize: 13)),
+                            const Text(
+                              'خط العرض',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            Text(
+                              _lat.toStringAsFixed(6),
+                              style: const TextStyle(fontSize: 13),
+                            ),
                           ],
                         ),
                       ),
@@ -141,8 +156,17 @@ class _MapPickerPageState extends State<MapPickerPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('خط الطول', style: TextStyle(fontSize: 11, color: Color(0xFF6B7280))),
-                            Text(_lng.toStringAsFixed(6), style: const TextStyle(fontSize: 13)),
+                            const Text(
+                              'خط الطول',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            Text(
+                              _lng.toStringAsFixed(6),
+                              style: const TextStyle(fontSize: 13),
+                            ),
                           ],
                         ),
                       ),
@@ -152,18 +176,25 @@ class _MapPickerPageState extends State<MapPickerPage> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF9FAFB),
+                      color: AppColors.background,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: const Color(0xFFE5E7EB)),
+                      border: Border.all(color: AppColors.inputBorder),
                     ),
                     child: const Row(
                       children: [
-                        Icon(Icons.info_outline, size: 16, color: Color(0xFF6B7280)),
+                        Icon(
+                          Icons.info_outline,
+                          size: 16,
+                          color: AppColors.textSecondary,
+                        ),
                         SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             'انقر على الخريطة لتحديد الموقع',
-                            style: TextStyle(fontSize: 11, color: Color(0xFF6B7280)),
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
                       ],
@@ -184,7 +215,7 @@ class _MapPickerPageState extends State<MapPickerPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CircularProgressIndicator(color: Color(0xFFDC2626)),
+                        CircularProgressIndicator(color: AppColors.primary),
                         SizedBox(height: 16),
                         Text('جاري تحميل الخريطة...'),
                       ],

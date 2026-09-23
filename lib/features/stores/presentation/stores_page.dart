@@ -3,6 +3,7 @@ import 'package:checkin_flutter/features/stores/stores_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class StoresPage extends ConsumerStatefulWidget {
   const StoresPage({super.key});
@@ -31,7 +32,9 @@ class _StoresPageState extends ConsumerState<StoresPage> {
 
   void _filter(String query) {
     setState(() => _searchQuery = query);
-    ref.read(storesProvider.notifier).loadStores(search: query.isEmpty ? null : query);
+    ref
+        .read(storesProvider.notifier)
+        .loadStores(search: query.isEmpty ? null : query);
   }
 
   @override
@@ -50,41 +53,66 @@ class _StoresPageState extends ConsumerState<StoresPage> {
               decoration: InputDecoration(
                 hintText: 'بحث عن محل...',
                 prefixIcon: const Icon(Icons.search),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFDC2626))),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppColors.inputBorder),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppColors.primary),
+                ),
               ),
             ),
           ),
           Expanded(
             child: state.status == StoresLoadStatus.loading
-                ? const Center(child: CircularProgressIndicator(color: Color(0xFFDC2626)))
+                ? const Center(
+                    child: CircularProgressIndicator(color: AppColors.primary),
+                  )
                 : state.status == StoresLoadStatus.error
-                    ? Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.error_outline, size: 48, color: Color(0xFFEF4444)),
-                            const SizedBox(height: 8),
-                            Text(state.errorMessage ?? 'حدث خطأ'),
-                            const SizedBox(height: 16),
-                            ElevatedButton(
-                              onPressed: () => ref.read(storesProvider.notifier).loadStores(search: _searchQuery.isEmpty ? null : _searchQuery),
-                              child: const Text('إعادة المحاولة'),
-                            ),
-                          ],
+                ? Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.error_outline,
+                          size: 48,
+                          color: AppColors.danger,
                         ),
-                      )
-                    : RefreshIndicator(
-                        onRefresh: () => ref.read(storesProvider.notifier).loadStores(search: _searchQuery.isEmpty ? null : _searchQuery),
-                        child: state.stores.isEmpty
-                            ? const Center(child: Text('لا توجد محلات'))
-                            : ListView.builder(
-                                padding: const EdgeInsets.symmetric(horizontal: 16),
-                                itemCount: state.stores.length,
-                                itemBuilder: (context, index) => _buildStoreCard(state.stores[index]),
+                        const SizedBox(height: 8),
+                        Text(state.errorMessage ?? 'حدث خطأ'),
+                        const SizedBox(height: 16),
+                        ElevatedButton(
+                          onPressed: () => ref
+                              .read(storesProvider.notifier)
+                              .loadStores(
+                                search: _searchQuery.isEmpty
+                                    ? null
+                                    : _searchQuery,
                               ),
-                      ),
+                          child: const Text('إعادة المحاولة'),
+                        ),
+                      ],
+                    ),
+                  )
+                : RefreshIndicator(
+                    onRefresh: () => ref
+                        .read(storesProvider.notifier)
+                        .loadStores(
+                          search: _searchQuery.isEmpty ? null : _searchQuery,
+                        ),
+                    child: state.stores.isEmpty
+                        ? const Center(child: Text('لا توجد محلات'))
+                        : ListView.builder(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            itemCount: state.stores.length,
+                            itemBuilder: (context, index) =>
+                                _buildStoreCard(state.stores[index]),
+                          ),
+                  ),
           ),
         ],
       ),
@@ -95,23 +123,26 @@ class _StoresPageState extends ConsumerState<StoresPage> {
             heroTag: 'map',
             mini: true,
             onPressed: () => context.push('/stores-map'),
-            backgroundColor: const Color(0xFF3B82F6),
-            child: const Icon(Icons.map, color: Colors.white),
+            backgroundColor: AppColors.info,
+            child: const Icon(Icons.map, color: AppColors.surface),
           ),
           const SizedBox(height: 8),
           FloatingActionButton(
             heroTag: 'unvisited',
             mini: true,
             onPressed: () => context.push('/stores/unvisited'),
-            backgroundColor: const Color(0xFFF59E0B),
-            child: const Icon(Icons.storefront_outlined, color: Colors.white),
+            backgroundColor: AppColors.warning,
+            child: const Icon(
+              Icons.storefront_outlined,
+              color: AppColors.surface,
+            ),
           ),
           const SizedBox(height: 8),
           FloatingActionButton(
             heroTag: 'add',
             onPressed: () => context.push('/stores/add'),
-            backgroundColor: const Color(0xFFDC2626),
-            child: const Icon(Icons.add, color: Colors.white),
+            backgroundColor: AppColors.primary,
+            child: const Icon(Icons.add, color: AppColors.surface),
           ),
         ],
       ),
@@ -121,27 +152,54 @@ class _StoresPageState extends ConsumerState<StoresPage> {
   Widget _buildStoreCard(StoreListItemDto s) {
     final visited = s.visitsCount > 0;
     final statusColor = visited
-        ? const Color(0xFF10B981)
-        : (s.distanceInMeters != null ? const Color(0xFF3B82F6) : const Color(0xFF6B7280));
-    final statusText = visited ? 'تمت الزيارة' : (s.distanceInMeters != null ? 'في النطاق' : 'خارج النطاق');
+        ? AppColors.success
+        : (s.distanceInMeters != null
+              ? AppColors.info
+              : AppColors.textSecondary);
+    final statusText = visited
+        ? 'تمت الزيارة'
+        : (s.distanceInMeters != null ? 'في النطاق' : 'خارج النطاق');
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
         contentPadding: const EdgeInsets.all(16),
-        leading: CircleAvatar(backgroundColor: statusColor.withValues(alpha: 0.1), child: Icon(Icons.store, color: statusColor)),
-        title: Text(s.displayName, style: const TextStyle(fontWeight: FontWeight.w600)),
+        leading: CircleAvatar(
+          backgroundColor: statusColor.withValues(alpha: 0.1),
+          child: Icon(Icons.store, color: statusColor),
+        ),
+        title: Text(
+          s.displayName,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (s.city != null) Text(s.city!),
-            if (s.distanceInMeters != null) Text('${s.distanceInMeters!.toStringAsFixed(0)} متر', style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280))),
+            if (s.distanceInMeters != null)
+              Text(
+                '${s.distanceInMeters!.toStringAsFixed(0)} متر',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                ),
+              ),
           ],
         ),
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: BoxDecoration(color: statusColor.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(4)),
-          child: Text(statusText, style: TextStyle(color: statusColor, fontSize: 11, fontWeight: FontWeight.w600)),
+          decoration: BoxDecoration(
+            color: statusColor.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Text(
+            statusText,
+            style: TextStyle(
+              color: statusColor,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
         onTap: () => context.push('/stores/${s.id}'),
       ),

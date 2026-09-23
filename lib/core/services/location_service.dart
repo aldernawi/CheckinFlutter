@@ -18,7 +18,9 @@ class LocationService {
     }
 
     if (permission == LocationPermission.deniedForever) {
-      throw Exception('إذن الموقع مرفوض نهائياً. يرجى تفعيله من إعدادات التطبيق.');
+      throw Exception(
+        'إذن الموقع مرفوض نهائياً. يرجى تفعيله من إعدادات التطبيق.',
+      );
     }
 
     return true;

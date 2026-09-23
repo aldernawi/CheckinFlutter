@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -11,57 +12,48 @@ class SettingsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _buildSection(
-            'عام',
-            [
-              _buildItem(
-                icon: Icons.language,
-                title: 'اللغة',
-                subtitle: 'العربية',
-                onTap: () {},
-              ),
-              _buildItem(
-                icon: Icons.notifications_outlined,
-                title: 'الإشعارات',
-                subtitle: 'مفعّلة',
-                onTap: () {},
-              ),
-            ],
-          ),
+          _buildSection('عام', [
+            _buildItem(
+              icon: Icons.language,
+              title: 'اللغة',
+              subtitle: 'العربية',
+              onTap: () {},
+            ),
+            _buildItem(
+              icon: Icons.notifications_outlined,
+              title: 'الإشعارات',
+              subtitle: 'مفعّلة',
+              onTap: () {},
+            ),
+          ]),
           const SizedBox(height: 16),
-          _buildSection(
-            'قانوني',
-            [
-              _buildItem(
-                icon: Icons.privacy_tip_outlined,
-                title: 'سياسة الخصوصية',
-                onTap: () => context.push('/privacy-policy'),
-              ),
-              _buildItem(
-                icon: Icons.description_outlined,
-                title: 'شروط الاستخدام',
-                onTap: () => context.push('/terms-of-service'),
-              ),
-              _buildItem(
-                icon: Icons.delete_outline,
-                title: 'حذف الحساب',
-                titleColor: const Color(0xFFEF4444),
-                onTap: () => context.push('/delete-account'),
-              ),
-            ],
-          ),
+          _buildSection('قانوني', [
+            _buildItem(
+              icon: Icons.privacy_tip_outlined,
+              title: 'سياسة الخصوصية',
+              onTap: () => context.push('/privacy-policy'),
+            ),
+            _buildItem(
+              icon: Icons.description_outlined,
+              title: 'شروط الاستخدام',
+              onTap: () => context.push('/terms-of-service'),
+            ),
+            _buildItem(
+              icon: Icons.delete_outline,
+              title: 'حذف الحساب',
+              titleColor: AppColors.danger,
+              onTap: () => context.push('/delete-account'),
+            ),
+          ]),
           const SizedBox(height: 16),
-          _buildSection(
-            'حول',
-            [
-              _buildItem(
-                icon: Icons.info_outline,
-                title: 'إصدار التطبيق',
-                subtitle: '1.0.0',
-                onTap: () {},
-              ),
-            ],
-          ),
+          _buildSection('حول', [
+            _buildItem(
+              icon: Icons.info_outline,
+              title: 'إصدار التطبيق',
+              subtitle: '1.0.0',
+              onTap: () {},
+            ),
+          ]),
         ],
       ),
     );
@@ -77,13 +69,15 @@ class SettingsPage extends StatelessWidget {
             title,
             style: const TextStyle(
               fontSize: 13,
-              color: Color(0xFF6B7280),
+              color: AppColors.textSecondary,
               fontWeight: FontWeight.w600,
             ),
           ),
         ),
         Card(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           child: Column(children: children),
         ),
       ],
@@ -98,10 +92,12 @@ class SettingsPage extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return ListTile(
-      leading: Icon(icon, color: titleColor ?? const Color(0xFFDC2626)),
+      leading: Icon(icon, color: titleColor ?? AppColors.primary),
       title: Text(title, style: TextStyle(color: titleColor)),
-      subtitle: subtitle != null ? Text(subtitle, style: const TextStyle(fontSize: 12)) : null,
-      trailing: const Icon(Icons.chevron_left, color: Color(0xFFD1D5DB)),
+      subtitle: subtitle != null
+          ? Text(subtitle, style: const TextStyle(fontSize: 12))
+          : null,
+      trailing: const Icon(Icons.chevron_left, color: AppColors.border),
       onTap: onTap,
     );
   }

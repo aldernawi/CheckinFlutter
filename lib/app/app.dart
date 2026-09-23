@@ -14,14 +14,14 @@ class CheckinApp extends ConsumerWidget {
 
     if (initialization.isLoading) {
       return MaterialApp(
-        home: const Scaffold(
-          body: Center(child: CircularProgressIndicator()),
-        ),
+        theme: AppTheme.light,
+        home: const Scaffold(body: Center(child: CircularProgressIndicator())),
       );
     }
 
     if (initialization.hasError) {
       return MaterialApp(
+        theme: AppTheme.light,
         home: Scaffold(
           body: Center(
             child: Text('Initialization error: ${initialization.error}'),

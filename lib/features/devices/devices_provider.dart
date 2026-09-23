@@ -33,7 +33,8 @@ class DevicesState {
 }
 
 class DevicesNotifier extends StateNotifier<DevicesState> {
-  DevicesNotifier(this._repo) : super(const DevicesState(status: DevicesLoadStatus.idle));
+  DevicesNotifier(this._repo)
+    : super(const DevicesState(status: DevicesLoadStatus.idle));
 
   final DevicesRepository _repo;
 

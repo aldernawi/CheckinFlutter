@@ -9,8 +9,10 @@ enum RequestType {
   const RequestType(this.value);
   final int value;
 
-  static RequestType fromValue(int v) =>
-      RequestType.values.firstWhere((e) => e.value == v, orElse: () => RequestType.leave);
+  static RequestType fromValue(int v) => RequestType.values.firstWhere(
+    (e) => e.value == v,
+    orElse: () => RequestType.leave,
+  );
 }
 
 enum RequestStatus {
@@ -22,8 +24,10 @@ enum RequestStatus {
   const RequestStatus(this.value);
   final int value;
 
-  static RequestStatus fromValue(int v) =>
-      RequestStatus.values.firstWhere((e) => e.value == v, orElse: () => RequestStatus.pending);
+  static RequestStatus fromValue(int v) => RequestStatus.values.firstWhere(
+    (e) => e.value == v,
+    orElse: () => RequestStatus.pending,
+  );
 }
 
 class RequestDto {
@@ -73,7 +77,9 @@ class RequestDto {
       reason: json['reason'] as String? ?? '',
       rejectionReason: json['rejectionReason'] as String?,
       approverName: json['approverName'] as String?,
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ?? DateTime.now(),
+      createdAt:
+          DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+          DateTime.now(),
       processedAt: json['processedAt'] != null
           ? DateTime.tryParse(json['processedAt'] as String)
           : null,
@@ -97,12 +103,12 @@ class CreateRequestRequest {
   final String? details;
 
   Map<String, dynamic> toJson() => {
-        'type': type.value,
-        'effectiveDate': effectiveDate,
-        'endDate': endDate,
-        'reason': reason,
-        'details': details,
-      };
+    'type': type.value,
+    'effectiveDate': effectiveDate,
+    'endDate': endDate,
+    'reason': reason,
+    'details': details,
+  };
 }
 
 class RequestsListResponse {
@@ -120,7 +126,8 @@ class RequestsListResponse {
 
   factory RequestsListResponse.fromJson(Map<String, dynamic> json) {
     return RequestsListResponse(
-      items: (json['items'] as List<dynamic>?)
+      items:
+          (json['items'] as List<dynamic>?)
               ?.map((e) => RequestDto.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],

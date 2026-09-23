@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppScaffold extends StatelessWidget {
-  const AppScaffold({
-    required this.title,
-    this.body,
-    super.key,
-  });
+  const AppScaffold({required this.title, this.body, super.key});
 
   final String title;
   final Widget? body;

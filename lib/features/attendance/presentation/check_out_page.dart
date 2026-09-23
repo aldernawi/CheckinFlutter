@@ -6,6 +6,7 @@ import 'package:checkin_flutter/features/attendance/attendance_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class CheckOutPage extends ConsumerStatefulWidget {
   const CheckOutPage({super.key});
@@ -30,13 +31,13 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage> {
               width: 120,
               height: 120,
               decoration: const BoxDecoration(
-                color: Color(0xFFFEE2E2),
+                color: AppColors.dangerSoft,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.logout,
                 size: 48,
-                color: Color(0xFFEF4444),
+                color: AppColors.danger,
               ),
             ),
             const SizedBox(height: 24),
@@ -47,7 +48,7 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage> {
             const SizedBox(height: 8),
             const Text(
               'سيتم إنهاء يوم العمل الحالي',
-              style: TextStyle(color: Color(0xFF6B7280)),
+              style: TextStyle(color: AppColors.textSecondary),
             ),
             const Spacer(),
             SizedBox(
@@ -56,8 +57,8 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage> {
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _checkOut,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEF4444),
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.danger,
+                  foregroundColor: AppColors.surface,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -67,7 +68,7 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage> {
                         height: 24,
                         width: 24,
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: AppColors.surface,
                           strokeWidth: 2,
                         ),
                       )

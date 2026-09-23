@@ -1,10 +1,5 @@
 class ApiResponse<T> {
-  ApiResponse({
-    required this.success,
-    this.data,
-    this.message,
-    this.error,
-  });
+  ApiResponse({required this.success, this.data, this.message, this.error});
 
   final bool success;
   final T? data;

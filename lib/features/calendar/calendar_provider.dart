@@ -37,7 +37,8 @@ class CalendarState {
 }
 
 class CalendarNotifier extends StateNotifier<CalendarState> {
-  CalendarNotifier(this._repo) : super(const CalendarState(status: CalendarLoadStatus.idle));
+  CalendarNotifier(this._repo)
+    : super(const CalendarState(status: CalendarLoadStatus.idle));
 
   final CalendarRepository _repo;
 

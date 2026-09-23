@@ -29,7 +29,8 @@ class RequestsState {
 }
 
 class RequestsNotifier extends StateNotifier<RequestsState> {
-  RequestsNotifier(this._repo) : super(const RequestsState(status: RequestsLoadStatus.idle));
+  RequestsNotifier(this._repo)
+    : super(const RequestsState(status: RequestsLoadStatus.idle));
 
   final RequestsRepository _repo;
 

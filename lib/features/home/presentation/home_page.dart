@@ -4,6 +4,7 @@ import 'package:checkin_flutter/core/services/device_identity_service.dart';
 import 'package:checkin_flutter/core/services/location_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -31,9 +32,9 @@ class _HomePageState extends ConsumerState<HomePage> {
         : employee?.fullName;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       body: RefreshIndicator(
-        color: const Color(0xFFDC2626),
+        color: AppColors.primary,
         onRefresh: () => ref.read(homeProvider.notifier).refresh(),
         child: CustomScrollView(
           slivers: [
@@ -67,7 +68,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 50, 24, 30),
       decoration: const BoxDecoration(
-        color: Color(0xFFDC2626),
+        color: AppColors.primary,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -80,7 +81,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             'مرحباً،',
             style: TextStyle(
               fontSize: 16,
-              color: Colors.white.withValues(alpha: 0.9),
+              color: AppColors.surface.withValues(alpha: 0.9),
             ),
           ),
           const SizedBox(height: 4),
@@ -93,7 +94,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AppColors.surface,
             ),
           ),
           const SizedBox(height: 16),
@@ -101,18 +102,27 @@ class _HomePageState extends ConsumerState<HomePage> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
+                border: Border.all(
+                  color: AppColors.surface.withValues(alpha: 0.5),
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.access_time, size: 16, color: Colors.white),
+                  const Icon(
+                    Icons.access_time,
+                    size: 16,
+                    color: AppColors.surface,
+                  ),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
                       state.shiftInfo,
-                      style: const TextStyle(fontSize: 14, color: Colors.white),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: AppColors.surface,
+                      ),
                     ),
                   ),
                 ],
@@ -127,7 +137,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   style: const TextStyle(
                     fontSize: 42,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: AppColors.surface,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -135,7 +145,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   state.currentDate,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: AppColors.surface.withValues(alpha: 0.9),
                   ),
                 ),
               ],
@@ -148,8 +158,8 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   Widget _buildLocationCard(HomeState state) {
     final statusColor = state.isWithinRange
-        ? const Color(0xFF10B981)
-        : const Color(0xFF9CA3AF);
+        ? AppColors.success
+        : AppColors.disabled;
 
     return Card(
       elevation: 3,
@@ -179,7 +189,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF9FAFB),
+                color: AppColors.background,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -195,7 +205,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       state.isWithinRange
                           ? Icons.check
                           : Icons.location_searching,
-                      color: Colors.white,
+                      color: AppColors.surface,
                       size: 24,
                     ),
                   ),
@@ -217,7 +227,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                             state.locationName,
                             style: const TextStyle(
                               fontSize: 14,
-                              color: Color(0xFF6B7280),
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         if (state.distanceText.isNotEmpty)
@@ -225,7 +235,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                             state.distanceText,
                             style: const TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF9CA3AF),
+                              color: AppColors.disabled,
                             ),
                           ),
                       ],
@@ -242,7 +252,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     height: 20,
                     width: 20,
                     child: CircularProgressIndicator(
-                      color: Color(0xFFDC2626),
+                      color: AppColors.primary,
                       strokeWidth: 2,
                     ),
                   ),
@@ -262,10 +272,10 @@ class _HomePageState extends ConsumerState<HomePage> {
         : 'تسجيل الحضور';
 
     final buttonColor = state.isCheckedIn && !state.isCheckedOut
-        ? const Color(0xFFEF4444)
+        ? AppColors.danger
         : state.isCheckedIn && state.isCheckedOut
-        ? const Color(0xFF9CA3AF)
-        : const Color(0xFF10B981);
+        ? AppColors.disabled
+        : AppColors.success;
 
     final buttonEnabled = !state.isCheckedOut && !state.isActionLoading;
 
@@ -298,7 +308,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF9FAFB),
+                color: AppColors.background,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -316,7 +326,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: buttonColor,
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.surface,
                   disabledBackgroundColor: buttonColor.withValues(alpha: 0.5),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -327,7 +337,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         height: 24,
                         width: 24,
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: AppColors.surface,
                           strokeWidth: 2,
                         ),
                       )
@@ -345,7 +355,10 @@ class _HomePageState extends ConsumerState<HomePage> {
               Text(
                 state.errorMessage!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Color(0xFFEF4444), fontSize: 13),
+                style: const TextStyle(
+                  color: AppColors.dangerText,
+                  fontSize: 13,
+                ),
               ),
             ],
           ],
@@ -361,7 +374,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           child: _buildStatCard(
             'وقت الحضور',
             state.checkInTime ?? '--:--',
-            const Color(0xFF10B981),
+            AppColors.success,
           ),
         ),
         const SizedBox(width: 12),
@@ -369,9 +382,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           child: _buildStatCard(
             state.isCheckedOut ? 'وقت الانصراف' : 'بانتظار الانصراف',
             state.checkOutTime ?? '--:--',
-            state.isCheckedOut
-                ? const Color(0xFFEF4444)
-                : const Color(0xFF9CA3AF),
+            state.isCheckedOut ? AppColors.danger : AppColors.disabled,
           ),
         ),
       ],
@@ -388,7 +399,10 @@ class _HomePageState extends ConsumerState<HomePage> {
           children: [
             Text(
               label,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),

@@ -2,6 +2,7 @@ import 'package:checkin_flutter/core/models/history_models.dart';
 import 'package:checkin_flutter/features/history/history_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class AttendanceDetailsPage extends ConsumerStatefulWidget {
   const AttendanceDetailsPage({
@@ -126,9 +127,9 @@ class _AttendanceDetailsPageState extends ConsumerState<AttendanceDetailsPage> {
   }
 
   Color _statusColor(AttendanceRecordDto record) {
-    if (record.checkInTime == null) return const Color(0xFFEF4444);
-    if (record.lateMinutes > 0) return const Color(0xFFF59E0B);
-    return const Color(0xFF10B981);
+    if (record.checkInTime == null) return AppColors.danger;
+    if (record.lateMinutes > 0) return AppColors.warning;
+    return AppColors.success;
   }
 
   Widget _row(String label, String value, [Color? valueColor]) => Padding(
@@ -137,7 +138,10 @@ class _AttendanceDetailsPageState extends ConsumerState<AttendanceDetailsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: Text(label, style: const TextStyle(color: Color(0xFF6B7280))),
+          child: Text(
+            label,
+            style: const TextStyle(color: AppColors.textSecondary),
+          ),
         ),
         const SizedBox(width: 16),
         Expanded(

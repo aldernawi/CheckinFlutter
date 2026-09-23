@@ -4,6 +4,7 @@ import 'package:checkin_flutter/features/requests/requests_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class NewRequestPage extends ConsumerStatefulWidget {
   const NewRequestPage({super.key});
@@ -72,7 +73,7 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
           'نوع الطلب',
           style: TextStyle(
             fontSize: 13,
-            color: Color(0xFF6B7280),
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -86,9 +87,9 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
               label: Text(_getTypeLabel(type)),
               selected: isSelected,
               onSelected: (_) => setState(() => _selectedType = type),
-              selectedColor: const Color(0xFFDC2626),
+              selectedColor: AppColors.primary,
               labelStyle: TextStyle(
-                color: isSelected ? Colors.white : const Color(0xFF6B7280),
+                color: isSelected ? AppColors.surface : AppColors.textSecondary,
               ),
             );
           }).toList(),
@@ -126,7 +127,7 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
           label,
           style: const TextStyle(
             fontSize: 13,
-            color: Color(0xFF6B7280),
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -144,7 +145,7 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFE5E7EB)),
+              border: Border.all(color: AppColors.inputBorder),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -152,7 +153,7 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
                 const Icon(
                   Icons.calendar_today_outlined,
                   size: 20,
-                  color: Color(0xFF9CA3AF),
+                  color: AppColors.disabled,
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -161,8 +162,8 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
                       : 'اختر التاريخ',
                   style: TextStyle(
                     color: date != null
-                        ? Colors.black87
-                        : const Color(0xFF9CA3AF),
+                        ? AppColors.textPrimary
+                        : AppColors.disabled,
                   ),
                 ),
               ],
@@ -181,7 +182,7 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
           'السبب',
           style: TextStyle(
             fontSize: 13,
-            color: Color(0xFF6B7280),
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -194,11 +195,11 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+              borderSide: const BorderSide(color: AppColors.inputBorder),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFDC2626)),
+              borderSide: const BorderSide(color: AppColors.primary),
             ),
           ),
         ),
@@ -214,7 +215,7 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
           'تفاصيل إضافية (اختياري)',
           style: TextStyle(
             fontSize: 13,
-            color: Color(0xFF6B7280),
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -227,11 +228,11 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+              borderSide: const BorderSide(color: AppColors.inputBorder),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFDC2626)),
+              borderSide: const BorderSide(color: AppColors.primary),
             ),
           ),
         ),
@@ -245,8 +246,8 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
       child: ElevatedButton(
         onPressed: _isSubmitting ? null : _submitRequest,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFDC2626),
-          foregroundColor: Colors.white,
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -256,7 +257,7 @@ class _NewRequestPageState extends ConsumerState<NewRequestPage> {
                 height: 24,
                 width: 24,
                 child: CircularProgressIndicator(
-                  color: Colors.white,
+                  color: AppColors.surface,
                   strokeWidth: 2,
                 ),
               )

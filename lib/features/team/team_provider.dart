@@ -33,7 +33,8 @@ class TeamAttendanceState {
 }
 
 class TeamAttendanceNotifier extends StateNotifier<TeamAttendanceState> {
-  TeamAttendanceNotifier(this._repo) : super(const TeamAttendanceState(status: TeamLoadStatus.idle));
+  TeamAttendanceNotifier(this._repo)
+    : super(const TeamAttendanceState(status: TeamLoadStatus.idle));
 
   final TeamRepository _repo;
 
@@ -56,9 +57,10 @@ class TeamAttendanceNotifier extends StateNotifier<TeamAttendanceState> {
   }
 }
 
-final teamAttendanceProvider = StateNotifierProvider<TeamAttendanceNotifier, TeamAttendanceState>(
-  (ref) => TeamAttendanceNotifier(ref.watch(teamRepositoryProvider)),
-);
+final teamAttendanceProvider =
+    StateNotifierProvider<TeamAttendanceNotifier, TeamAttendanceState>(
+      (ref) => TeamAttendanceNotifier(ref.watch(teamRepositoryProvider)),
+    );
 
 enum PendingRequestsLoadStatus { idle, loading, success, error }
 
@@ -87,7 +89,8 @@ class PendingRequestsState {
 }
 
 class PendingRequestsNotifier extends StateNotifier<PendingRequestsState> {
-  PendingRequestsNotifier(this._repo) : super(const PendingRequestsState(status: PendingRequestsLoadStatus.idle));
+  PendingRequestsNotifier(this._repo)
+    : super(const PendingRequestsState(status: PendingRequestsLoadStatus.idle));
 
   final TeamRepository _repo;
 
@@ -120,7 +123,10 @@ class PendingRequestsNotifier extends StateNotifier<PendingRequestsState> {
     return false;
   }
 
-  Future<bool> rejectRequest(String requestId, {String? rejectionReason}) async {
+  Future<bool> rejectRequest(
+    String requestId, {
+    String? rejectionReason,
+  }) async {
     final response = await _repo.rejectRequest(
       requestId,
       ApproveRejectRequest(rejectionReason: rejectionReason),
@@ -133,6 +139,7 @@ class PendingRequestsNotifier extends StateNotifier<PendingRequestsState> {
   }
 }
 
-final pendingRequestsProvider = StateNotifierProvider<PendingRequestsNotifier, PendingRequestsState>(
-  (ref) => PendingRequestsNotifier(ref.watch(teamRepositoryProvider)),
-);
+final pendingRequestsProvider =
+    StateNotifierProvider<PendingRequestsNotifier, PendingRequestsState>(
+      (ref) => PendingRequestsNotifier(ref.watch(teamRepositoryProvider)),
+    );

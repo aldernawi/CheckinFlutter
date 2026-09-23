@@ -8,6 +8,7 @@ import 'package:checkin_flutter/offline/queue/offline_queue_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class RecordVisitPage extends ConsumerStatefulWidget {
   const RecordVisitPage({super.key, required this.storeId});
@@ -112,7 +113,7 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
       return Scaffold(
         appBar: AppBar(title: const Text('تسجيل زيارة')),
         body: const Center(
-          child: CircularProgressIndicator(color: Color(0xFFDC2626)),
+          child: CircularProgressIndicator(color: AppColors.primary),
         ),
       );
     }
@@ -132,7 +133,7 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.store, color: Color(0xFFDC2626)),
+                        const Icon(Icons.store, color: AppColors.primary),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -148,7 +149,7 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
                     const SizedBox(height: 4),
                     Text(
                       _storeAddress,
-                      style: const TextStyle(color: Color(0xFF6B7280)),
+                      style: const TextStyle(color: AppColors.textSecondary),
                     ),
                   ],
                 ),
@@ -159,8 +160,8 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: _isWithinRange
-                    ? const Color(0xFFD1FAE5)
-                    : const Color(0xFFF3F4F6),
+                    ? AppColors.successSoft
+                    : AppColors.background,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -173,8 +174,8 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
                               : Icons.location_off),
                     size: 48,
                     color: _isWithinRange
-                        ? const Color(0xFF10B981)
-                        : const Color(0xFF6B7280),
+                        ? AppColors.success
+                        : AppColors.textSecondary,
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -182,15 +183,15 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: _isWithinRange
-                          ? const Color(0xFF10B981)
-                          : const Color(0xFF6B7280),
+                          ? AppColors.successText
+                          : AppColors.textSecondary,
                     ),
                   ),
                   if (_distanceText.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(
                       _distanceText,
-                      style: const TextStyle(color: Color(0xFF6B7280)),
+                      style: const TextStyle(color: AppColors.textSecondary),
                     ),
                   ],
                 ],
@@ -214,11 +215,11 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                  borderSide: const BorderSide(color: AppColors.inputBorder),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Color(0xFFDC2626)),
+                  borderSide: const BorderSide(color: AppColors.primary),
                 ),
               ),
             ),
@@ -230,9 +231,9 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
                     ? null
                     : _recordVisit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: const Color(0xFFD1D5DB),
+                  backgroundColor: AppColors.success,
+                  foregroundColor: AppColors.surface,
+                  disabledBackgroundColor: AppColors.border,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -242,7 +243,7 @@ class _RecordVisitPageState extends ConsumerState<RecordVisitPage> {
                         height: 24,
                         width: 24,
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: AppColors.surface,
                           strokeWidth: 2,
                         ),
                       )

@@ -86,16 +86,16 @@ class CheckinRequest {
   final bool isMockLocation;
 
   Map<String, dynamic> toJson() => {
-        'latitude': latitude,
-        'longitude': longitude,
-        'accuracy': accuracy,
-        'deviceId': deviceId,
-        'notes': notes,
-        'isOffline': isOffline,
-        'localTimestamp': localTimestamp?.toIso8601String(),
-        'isRootedDevice': isRootedDevice,
-        'isMockLocation': isMockLocation,
-      };
+    'latitude': latitude,
+    'longitude': longitude,
+    'accuracy': accuracy,
+    'deviceId': deviceId,
+    'notes': notes,
+    'isOffline': isOffline,
+    'localTimestamp': localTimestamp?.toIso8601String(),
+    'isRootedDevice': isRootedDevice,
+    'isMockLocation': isMockLocation,
+  };
 }
 
 class CheckinResponse {
@@ -121,13 +121,17 @@ class CheckinResponse {
     return CheckinResponse(
       id: json['id'] as String? ?? '',
       date: json['date'] as String? ?? '',
-      checkInTime: DateTime.tryParse(json['checkInTime'] as String? ?? '') ?? DateTime.now(),
+      checkInTime:
+          DateTime.tryParse(json['checkInTime'] as String? ?? '') ??
+          DateTime.now(),
       status: json['status'] as int? ?? 0,
       lateMinutes: json['lateMinutes'] as int? ?? 0,
       location: json['location'] is Map<String, dynamic>
           ? LocationDto.fromJson(json['location'] as Map<String, dynamic>)
           : null,
-      flags: (json['flags'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      flags:
+          (json['flags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+          [],
     );
   }
 }
@@ -161,8 +165,12 @@ class CheckoutResponse {
     return CheckoutResponse(
       id: json['id'] as String? ?? '',
       date: json['date'] as String? ?? '',
-      checkInTime: DateTime.tryParse(json['checkInTime'] as String? ?? '') ?? DateTime.now(),
-      checkOutTime: DateTime.tryParse(json['checkOutTime'] as String? ?? '') ?? DateTime.now(),
+      checkInTime:
+          DateTime.tryParse(json['checkInTime'] as String? ?? '') ??
+          DateTime.now(),
+      checkOutTime:
+          DateTime.tryParse(json['checkOutTime'] as String? ?? '') ??
+          DateTime.now(),
       workedMinutes: json['workedMinutes'] as int? ?? 0,
       overtimeMinutes: json['overtimeMinutes'] as int? ?? 0,
       earlyDepartureMinutes: json['earlyDepartureMinutes'] as int? ?? 0,
@@ -170,7 +178,9 @@ class CheckoutResponse {
       location: json['location'] is Map<String, dynamic>
           ? LocationDto.fromJson(json['location'] as Map<String, dynamic>)
           : null,
-      flags: (json['flags'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      flags:
+          (json['flags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+          [],
     );
   }
 }
@@ -236,8 +246,11 @@ class NearbyLocationsResponse {
 
   factory NearbyLocationsResponse.fromJson(Map<String, dynamic> json) {
     return NearbyLocationsResponse(
-      items: (json['items'] as List<dynamic>?)
-              ?.map((e) => NearbyLocationDto.fromJson(e as Map<String, dynamic>))
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map(
+                (e) => NearbyLocationDto.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
     );

@@ -3,6 +3,7 @@ import 'package:checkin_flutter/features/requests/requests_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class RequestsPage extends ConsumerStatefulWidget {
   const RequestsPage({super.key});
@@ -43,8 +44,8 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFFDC2626),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.surface,
         onPressed: () => context.push('/new-request'),
         child: const Icon(Icons.add),
       ),
@@ -81,16 +82,18 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
         setState(() => _filter = status);
         ref.read(requestsProvider.notifier).loadRequests(statusFilter: status);
       },
-      selectedColor: const Color(0xFFDC2626),
+      selectedColor: AppColors.primary,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.white : const Color(0xFF6B7280),
+        color: isSelected ? AppColors.surface : AppColors.textSecondary,
       ),
     );
   }
 
   Widget _buildBody(RequestsState state) {
     if (state.status == RequestsLoadStatus.loading) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xFFDC2626)));
+      return const Center(
+        child: CircularProgressIndicator(color: AppColors.primary),
+      );
     }
 
     if (state.status == RequestsLoadStatus.error) {
@@ -98,12 +101,13 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, size: 48, color: Color(0xFFEF4444)),
+            const Icon(Icons.error_outline, size: 48, color: AppColors.danger),
             const SizedBox(height: 16),
             Text(state.errorMessage ?? 'حدث خطأ'),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () => ref.read(requestsProvider.notifier).loadRequests(),
+              onPressed: () =>
+                  ref.read(requestsProvider.notifier).loadRequests(),
               child: const Text('إعادة المحاولة'),
             ),
           ],
@@ -116,9 +120,12 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.inbox_outlined, size: 64, color: Color(0xFFD1D5DB)),
+            const Icon(Icons.inbox_outlined, size: 64, color: AppColors.border),
             const SizedBox(height: 16),
-            const Text('لا توجد طلبات', style: TextStyle(color: Color(0xFF6B7280))),
+            const Text(
+              'لا توجد طلبات',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
             const SizedBox(height: 8),
             TextButton(
               onPressed: () => context.push('/new-request'),
@@ -130,7 +137,7 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
     }
 
     return RefreshIndicator(
-      color: const Color(0xFFDC2626),
+      color: AppColors.primary,
       onRefresh: () => ref.read(requestsProvider.notifier).loadRequests(),
       child: ListView.builder(
         padding: const EdgeInsets.all(16),
@@ -167,7 +174,10 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: statusColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
@@ -176,7 +186,7 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
                       request.statusName,
                       style: TextStyle(
                         fontSize: 12,
-                        color: statusColor,
+                        color: AppColors.semanticText(statusColor),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -186,23 +196,33 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
               const SizedBox(height: 8),
               Text(
                 request.requestNumber,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF9CA3AF)),
+                style: const TextStyle(fontSize: 13, color: AppColors.disabled),
               ),
               const SizedBox(height: 4),
               Text(
                 request.reason,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(Icons.calendar_today_outlined, size: 14, color: Color(0xFF9CA3AF)),
+                  const Icon(
+                    Icons.calendar_today_outlined,
+                    size: 14,
+                    color: AppColors.disabled,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     request.effectiveDate,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF9CA3AF)),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.disabled,
+                    ),
                   ),
                 ],
               ),
@@ -216,13 +236,13 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
   Color _getStatusColor(RequestStatus status) {
     switch (status) {
       case RequestStatus.pending:
-        return const Color(0xFFF59E0B);
+        return AppColors.warning;
       case RequestStatus.approved:
-        return const Color(0xFF10B981);
+        return AppColors.success;
       case RequestStatus.rejected:
-        return const Color(0xFFEF4444);
+        return AppColors.danger;
       case RequestStatus.cancelled:
-        return const Color(0xFF9CA3AF);
+        return AppColors.disabled;
     }
   }
 }
