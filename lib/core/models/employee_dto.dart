@@ -6,6 +6,7 @@ class EmployeeDto {
     this.fullNameAr,
     this.email,
     required this.phone,
+    this.nationalId,
     this.jobTitle,
     this.hireDate,
     this.branch,
@@ -24,6 +25,7 @@ class EmployeeDto {
   final String? fullNameAr;
   final String? email;
   final String phone;
+  final String? nationalId;
   final String? jobTitle;
   final String? hireDate;
   final BranchDto? branch;
@@ -43,6 +45,7 @@ class EmployeeDto {
       fullNameAr: json['fullNameAr'] as String?,
       email: json['email'] as String?,
       phone: json['phone'] as String? ?? '',
+      nationalId: json['nationalId'] as String?,
       jobTitle: json['jobTitle'] as String?,
       hireDate: json['hireDate'] as String?,
       branch: json['branch'] is Map<String, dynamic>
@@ -71,6 +74,7 @@ class EmployeeDto {
     'fullNameAr': fullNameAr,
     'email': email,
     'phone': phone,
+    'nationalId': nationalId,
     'jobTitle': jobTitle,
     'hireDate': hireDate,
     'branch': branch?.toJson(),

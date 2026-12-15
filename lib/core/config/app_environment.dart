@@ -20,7 +20,7 @@ class AppEnvironment {
   static String get apiBaseUrl {
     switch (flavor) {
       case AppFlavor.prod:
-        return 'https://checkin.nmc.ly/';
+        return 'https://checkin.nmcl.gov.ly/';
       case AppFlavor.staging:
         return 'https://staging.checkin.nmc.ly/';
       case AppFlavor.dev:

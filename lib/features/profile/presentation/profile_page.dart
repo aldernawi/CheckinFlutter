@@ -93,6 +93,17 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                       color: AppColors.textSecondary,
                     ),
                   ),
+                  if (employee.nationalId?.trim().isNotEmpty == true) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      'الرقم الوطني: ${employee.nationalId}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
                   if (state.errorMessage != null) ...[
                     const SizedBox(height: 12),
                     Text(

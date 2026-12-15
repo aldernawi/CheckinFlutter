@@ -14,7 +14,7 @@ class EditProfilePage extends ConsumerStatefulWidget {
 class _EditProfilePageState extends ConsumerState<EditProfilePage> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  final _phoneController = TextEditingController();
+  final _nationalIdController = TextEditingController();
   final _emailController = TextEditingController();
   bool _isLoading = true;
 
@@ -32,7 +32,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       _nameController.text = employee.fullNameAr?.trim().isNotEmpty == true
           ? employee.fullNameAr!
           : employee.fullName;
-      _phoneController.text = employee.phone;
+      _nationalIdController.text = employee.nationalId ?? '';
       _emailController.text = employee.email ?? '';
     }
     setState(() => _isLoading = false);
@@ -41,7 +41,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
   @override
   void dispose() {
     _nameController.dispose();
-    _phoneController.dispose();
+    _nationalIdController.dispose();
     _emailController.dispose();
     super.dispose();
   }
@@ -101,13 +101,10 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                   ),
                   const SizedBox(height: 16),
                   _field(
-                    _phoneController,
-                    'رقم الهاتف',
-                    Icons.phone_outlined,
-                    keyboardType: TextInputType.phone,
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? 'رقم الهاتف مطلوب'
-                        : null,
+                    _nationalIdController,
+                    'الرقم الوطني',
+                    Icons.badge_outlined,
+                    readOnly: true,
                   ),
                   const SizedBox(height: 16),
                   _field(
@@ -148,10 +145,12 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     String label,
     IconData icon, {
     TextInputType? keyboardType,
+    bool readOnly = false,
     String? Function(String?)? validator,
   }) => TextFormField(
     controller: controller,
     keyboardType: keyboardType,
+    readOnly: readOnly,
     validator: validator,
     decoration: InputDecoration(
       labelText: label,
@@ -171,7 +170,6 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
           UpdateProfileRequest(
             fullName: editsArabicName ? null : _nameController.text.trim(),
             fullNameAr: editsArabicName ? _nameController.text.trim() : null,
-            phone: _phoneController.text.trim(),
             email: email.isEmpty ? null : email,
           ),
         );

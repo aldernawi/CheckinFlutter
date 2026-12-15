@@ -1,7 +1,9 @@
 import 'package:checkin_flutter/core/services/device_identity_service.dart';
+import 'package:checkin_flutter/core/validation/national_id.dart';
 import 'package:checkin_flutter/core/widgets/app_logo.dart';
 import 'package:checkin_flutter/features/auth/login_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:checkin_flutter/core/theme/app_colors.dart';
@@ -75,6 +77,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 hint: 'أدخل الرقم الوطني',
                 icon: Icons.badge_outlined,
                 keyboardType: TextInputType.number,
+                inputFormatters: NationalId.inputFormatters,
+                maxLength: NationalId.length,
                 onChanged: (v) =>
                     ref.read(loginProvider.notifier).updateNationalId(v),
               ),
@@ -224,6 +228,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     bool obscureText = false,
     Widget? suffixIcon,
     TextInputType? keyboardType,
+    List<TextInputFormatter>? inputFormatters,
+    int? maxLength,
     ValueChanged<String>? onChanged,
   }) {
     return Container(
@@ -241,9 +247,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               controller: controller,
               obscureText: obscureText,
               keyboardType: keyboardType,
+              inputFormatters: inputFormatters,
+              maxLength: maxLength,
               onChanged: onChanged,
               decoration: InputDecoration(
                 hintText: hint,
+                counterText: '',
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,

@@ -1,3 +1,4 @@
+import 'package:checkin_flutter/core/validation/national_id.dart';
 import 'package:checkin_flutter/features/auth/auth_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -64,6 +65,14 @@ class LoginNotifier extends StateNotifier<LoginState> {
     required String deviceType,
   }) async {
     if (!canLogin) return false;
+
+    if (!NationalId.isValid(state.nationalId)) {
+      state = state.copyWith(
+        status: LoginStateStatus.error,
+        errorMessage: NationalId.errorMessage,
+      );
+      return false;
+    }
 
     state = state.copyWith(status: LoginStateStatus.loading);
 

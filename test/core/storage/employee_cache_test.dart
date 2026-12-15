@@ -11,12 +11,14 @@ void main() {
       fullNameAr: 'المستخدم الحقيقي',
       email: 'real@example.ly',
       phone: '0911111111',
+      nationalId: '123456789012',
     );
 
     final decoded = decodeEmployeeCache(encodeEmployeeCache(employee));
 
     expect(decoded?.id, employee.id);
     expect(decoded?.phone, employee.phone);
+    expect(decoded?.nationalId, employee.nationalId);
     expect(decoded?.fullNameAr, employee.fullNameAr);
   });
 
