@@ -1,8 +1,9 @@
 name: CI/CD
 
 on:
+  workflow_dispatch:
   push:
-    branches: [main, develop]
+    branches: [main, develop, 'feature/**']
   pull_request:
     branches: [main, develop]
 
@@ -19,15 +20,12 @@ jobs:
           cache: true
 
       - name: Install dependencies
-        working-directory: Checkin.Flutter
         run: flutter pub get
 
       - name: Analyze
-        working-directory: Checkin.Flutter
         run: flutter analyze
 
       - name: Test
-        working-directory: Checkin.Flutter
         run: flutter test
 
   build-android:
@@ -43,24 +41,24 @@ jobs:
           cache: true
 
       - name: Install dependencies
-        working-directory: Checkin.Flutter
         run: flutter pub get
 
       - name: Build APK
-        working-directory: Checkin.Flutter
         run: flutter build apk --release --dart-define=FLAVOR=prod
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: checkin-android-apk
-          path: Checkin.Flutter/build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
   build-ios:
     name: Build iOS
     runs-on: macos-latest
     needs: analyze-and-test
+    # Feature branches only need the Android test build.
+    if: ${{ !startsWith(github.ref, 'refs/heads/feature/') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -70,16 +68,14 @@ jobs:
           cache: true
 
       - name: Install dependencies
-        working-directory: Checkin.Flutter
         run: flutter pub get
 
       - name: Build iOS
-        working-directory: Checkin.Flutter
         run: flutter build ios --release --no-codesign --dart-define=FLAVOR=prod
 
       - name: Upload iOS build
         uses: actions/upload-artifact@v4
         with:
           name: checkin-ios-build
-          path: Checkin.Flutter/build/ios/iphoneos
+          path: build/ios/iphoneos
           retention-days: 30
