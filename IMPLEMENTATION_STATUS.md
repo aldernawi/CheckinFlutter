@@ -46,7 +46,7 @@ Checkin.Flutter/
 │   │   │   └── offline_sync_bootstrap.dart
 │   │   └── conflict/conflict_resolution_policy.dart
 │   └── features/  (27 صفحة)
-│       ├── auth/presentation/          — Login, ForgotPassword, Register
+│       ├── auth/presentation/          — Login, ForgotPassword
 │       ├── home/presentation/          — Home
 │       ├── attendance/presentation/    — CheckIn, CheckOut
 │       ├── requests/presentation/      — Requests, NewRequest, RequestDetails

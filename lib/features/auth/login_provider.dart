@@ -6,28 +6,28 @@ enum LoginStateStatus { idle, loading, success, error }
 class LoginState {
   const LoginState({
     required this.status,
-    this.phone = '',
+    this.nationalId = '',
     this.password = '',
     this.isPasswordVisible = false,
     this.errorMessage,
   });
 
   final LoginStateStatus status;
-  final String phone;
+  final String nationalId;
   final String password;
   final bool isPasswordVisible;
   final String? errorMessage;
 
   LoginState copyWith({
     LoginStateStatus? status,
-    String? phone,
+    String? nationalId,
     String? password,
     bool? isPasswordVisible,
     String? errorMessage,
   }) {
     return LoginState(
       status: status ?? this.status,
-      phone: phone ?? this.phone,
+      nationalId: nationalId ?? this.nationalId,
       password: password ?? this.password,
       isPasswordVisible: isPasswordVisible ?? this.isPasswordVisible,
       errorMessage: errorMessage,
@@ -41,8 +41,8 @@ class LoginNotifier extends StateNotifier<LoginState> {
 
   final AuthRepository _repository;
 
-  void updatePhone(String value) {
-    state = state.copyWith(phone: value, status: LoginStateStatus.idle);
+  void updateNationalId(String value) {
+    state = state.copyWith(nationalId: value, status: LoginStateStatus.idle);
   }
 
   void updatePassword(String value) {
@@ -54,7 +54,7 @@ class LoginNotifier extends StateNotifier<LoginState> {
   }
 
   bool get canLogin =>
-      state.phone.trim().isNotEmpty &&
+      state.nationalId.trim().isNotEmpty &&
       state.password.isNotEmpty &&
       state.status != LoginStateStatus.loading;
 
@@ -68,7 +68,7 @@ class LoginNotifier extends StateNotifier<LoginState> {
     state = state.copyWith(status: LoginStateStatus.loading);
 
     final result = await _repository.login(
-      phone: state.phone,
+      nationalId: state.nationalId,
       password: state.password,
       deviceId: deviceId,
       deviceName: deviceName,

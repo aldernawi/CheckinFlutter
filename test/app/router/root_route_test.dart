@@ -25,4 +25,15 @@ void main() {
 
     expect(containsPath(router.configuration.routes, '/'), isTrue);
   });
+
+  test('router no longer exposes representative self-registration', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final router = container.read(appRouterProvider);
+    addTearDown(router.dispose);
+
+    expect(containsPath(router.configuration.routes, '/login'), isTrue);
+    expect(containsPath(router.configuration.routes, '/register'), isFalse);
+  });
 }

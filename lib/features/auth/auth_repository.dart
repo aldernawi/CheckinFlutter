@@ -16,7 +16,7 @@ class AuthRepository {
   final AuthSessionNotifier _sessionNotifier;
 
   Future<({bool success, String? error})> login({
-    required String phone,
+    required String nationalId,
     required String password,
     required String deviceId,
     String? deviceName,
@@ -25,7 +25,7 @@ class AuthRepository {
     final response = await _apiClient.post<LoginResponse>(
       ApiRoutes.login,
       data: LoginRequest(
-        phone: phone.trim(),
+        nationalId: nationalId.trim(),
         password: password,
         deviceId: deviceId,
         deviceName: deviceName,
@@ -77,46 +77,6 @@ class AuthRepository {
     );
   }
 
-  Future<({bool success, String? error})> selfRegister({
-    required String fullName,
-    required String phone,
-    required String password,
-    required String branchId,
-    String? email,
-  }) async {
-    final response = await _apiClient.post<bool>(
-      ApiRoutes.selfRegister,
-      data: {
-        'fullName': fullName.trim(),
-        'phone': phone.trim(),
-        'password': password,
-        'branchId': branchId,
-        if (email != null && email.isNotEmpty) 'email': email.trim(),
-      },
-      converter: (value) => value is bool ? value : true,
-    );
-    if (response.success) {
-      return (success: true, error: null);
-    }
-    return (
-      success: false,
-      error: response.error?.message ?? 'فشل إنشاء الحساب',
-    );
-  }
-
-  Future<List<BranchOption>> getRegistrationBranches() async {
-    final response = await _apiClient.get<List<BranchOption>>(
-      ApiRoutes.branchesLookup,
-      converter: (value) => value is List
-          ? value
-                .whereType<Map<String, dynamic>>()
-                .map(BranchOption.fromJson)
-                .toList()
-          : null,
-    );
-    return response.data ?? const [];
-  }
-
   static AppUserRoleSet determineRoleSet(EmployeeDto employee) {
     final managerRoles = {
       'teamlead',
@@ -147,22 +107,6 @@ class AuthRepository {
 
     return AppUserRoleSet.employee;
   }
-}
-
-class BranchOption {
-  const BranchOption({required this.id, required this.name, this.nameAr});
-
-  final String id;
-  final String name;
-  final String? nameAr;
-
-  String get displayName => nameAr?.isNotEmpty == true ? nameAr! : name;
-
-  factory BranchOption.fromJson(Map<String, dynamic> json) => BranchOption(
-    id: json['id'] as String? ?? '',
-    name: json['name'] as String? ?? '',
-    nameAr: json['nameAr'] as String?,
-  );
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(

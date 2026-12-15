@@ -7,7 +7,6 @@ import 'package:checkin_flutter/features/attendance/presentation/check_in_page.d
 import 'package:checkin_flutter/features/attendance/presentation/check_out_page.dart';
 import 'package:checkin_flutter/features/auth/presentation/forgot_password_page.dart';
 import 'package:checkin_flutter/features/auth/presentation/login_page.dart';
-import 'package:checkin_flutter/features/auth/presentation/register_page.dart';
 import 'package:checkin_flutter/features/calendar/presentation/calendar_page.dart';
 import 'package:checkin_flutter/features/devices/presentation/devices_page.dart';
 import 'package:checkin_flutter/features/field_visits/presentation/field_visits_page.dart';
@@ -85,8 +84,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final currentSession = session.value;
       final isAuthRoute =
           state.fullPath == '/login' ||
-          state.fullPath == '/forgot-password' ||
-          state.fullPath == '/register';
+          state.fullPath == '/forgot-password';
 
       if (!currentSession.isAuthenticated) {
         return isAuthRoute ? null : '/login';
@@ -140,11 +138,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/forgot-password',
         name: RouteNames.forgotPassword,
         builder: (context, state) => const ForgotPasswordPage(),
-      ),
-      GoRoute(
-        path: '/register',
-        name: RouteNames.register,
-        builder: (context, state) => const RegisterPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

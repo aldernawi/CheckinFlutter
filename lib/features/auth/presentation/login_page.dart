@@ -14,12 +14,12 @@ class LoginPage extends ConsumerStatefulWidget {
 }
 
 class _LoginPageState extends ConsumerState<LoginPage> {
-  final _phoneController = TextEditingController();
+  final _nationalIdController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    _phoneController.dispose();
+    _nationalIdController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -69,14 +69,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
               ),
               const SizedBox(height: 24),
-              _buildLabel('رقم الهاتف'),
+              _buildLabel('الرقم الوطني'),
               _buildInputField(
-                controller: _phoneController,
-                hint: '09XXXXXXXX',
-                icon: Icons.phone_outlined,
-                keyboardType: TextInputType.phone,
+                controller: _nationalIdController,
+                hint: 'أدخل الرقم الوطني',
+                icon: Icons.badge_outlined,
+                keyboardType: TextInputType.number,
                 onChanged: (v) =>
-                    ref.read(loginProvider.notifier).updatePhone(v),
+                    ref.read(loginProvider.notifier).updateNationalId(v),
               ),
               const SizedBox(height: 16),
               _buildLabel('كلمة المرور'),
@@ -164,24 +164,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
               ),
               const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text('ليس لديك حساب؟ '),
-                  GestureDetector(
-                    onTap: () => context.go('/register'),
-                    child: const Text(
-                      'سجل كمندوب',
-                      style: TextStyle(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.bold,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
               Text(
                 'بتسجيل الدخول، أنت توافق على',
                 textAlign: TextAlign.center,

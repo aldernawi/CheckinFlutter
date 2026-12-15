@@ -3,7 +3,6 @@ class RouteNames {
 
   static const login = 'login';
   static const forgotPassword = 'forgot-password';
-  static const register = 'register';
 
   static const home = 'home';
   static const checkIn = 'check-in';

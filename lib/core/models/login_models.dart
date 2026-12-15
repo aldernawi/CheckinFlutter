@@ -2,21 +2,21 @@ import 'package:checkin_flutter/core/models/employee_dto.dart';
 
 class LoginRequest {
   LoginRequest({
-    required this.phone,
+    required this.nationalId,
     required this.password,
     required this.deviceId,
     this.deviceName,
     this.deviceType = 'Android',
   });
 
-  final String phone;
+  final String nationalId;
   final String password;
   final String deviceId;
   final String? deviceName;
   final String deviceType;
 
   Map<String, dynamic> toJson() => {
-    'phone': phone,
+    'nationalId': nationalId,
     'password': password,
     'deviceId': deviceId,
     'deviceName': deviceName,

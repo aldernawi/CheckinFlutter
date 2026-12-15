@@ -3,7 +3,6 @@ class ApiRoutes {
 
   static const login = 'api/v1/auth/login';
   static const refresh = 'api/v1/auth/refresh';
-  static const selfRegister = 'api/v1/auth/self-register';
   static const registerDevice = 'api/v1/auth/register-device';
   static const authDevices = 'api/v1/auth/devices';
   static String authDevice(String deviceId) => 'api/v1/auth/devices/$deviceId';
@@ -11,7 +10,6 @@ class ApiRoutes {
   static const changePassword = 'api/v1/auth/change-password';
   static const myProfile = 'api/v1/employees/me';
   static const deleteMyAccount = 'api/v1/employees/me/account';
-  static const branchesLookup = 'api/v1/branches/lookup';
 
   static const attendanceStatus = 'api/v1/attendance/status';
   static const attendanceCheckin = 'api/v1/attendance/checkin';
