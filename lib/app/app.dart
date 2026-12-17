@@ -1,5 +1,6 @@
 import 'package:checkin_flutter/app/app_initializer.dart';
 import 'package:checkin_flutter/app/router/app_router.dart';
+import 'package:checkin_flutter/core/constants/app_constants.dart';
 import 'package:checkin_flutter/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -33,7 +34,7 @@ class CheckinApp extends ConsumerWidget {
     final router = ref.watch(appRouterProvider);
 
     return MaterialApp.router(
-      title: 'Checkin Libya',
+      title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: router,

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:checkin_flutter/core/constants/app_constants.dart';
 import 'package:checkin_flutter/core/storage/secure_storage_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,7 +29,7 @@ class DeviceIdentityService {
     };
     return DeviceIdentity(
       id: id,
-      name: 'Checkin $type (${id.substring(0, 8)})',
+      name: '${AppConstants.appName} $type (${id.substring(0, 8)})',
       type: type,
     );
   }

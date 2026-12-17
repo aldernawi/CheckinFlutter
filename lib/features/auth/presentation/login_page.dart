@@ -1,3 +1,4 @@
+import 'package:checkin_flutter/core/constants/app_constants.dart';
 import 'package:checkin_flutter/core/services/device_identity_service.dart';
 import 'package:checkin_flutter/core/validation/national_id.dart';
 import 'package:checkin_flutter/core/widgets/app_logo.dart';
@@ -42,7 +43,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               const AppLogo(size: 80),
               const SizedBox(height: 16),
               Text(
-                'Checkin',
+                AppConstants.appName,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
                   color: AppColors.primary,
