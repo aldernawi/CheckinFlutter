@@ -10,10 +10,8 @@ void main() {
     expect(theme.colorScheme.primary, AppColors.primary);
     expect(theme.scaffoldBackgroundColor, AppColors.background);
     expect(theme.cardTheme.color, AppColors.surface);
-    expect(
-      theme.navigationBarTheme.indicatorColor,
-      AppColors.primary.withValues(alpha: 0.12),
-    );
+    expect(theme.navigationBarTheme.backgroundColor, AppColors.navy);
+    expect(theme.navigationBarTheme.indicatorColor, AppColors.gold);
     expect(
       theme.elevatedButtonTheme.style?.backgroundColor?.resolve({}),
       AppColors.primary,
