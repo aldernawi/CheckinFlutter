@@ -59,6 +59,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   color: AppColors.textSecondary,
                 ),
               ),
+              const SizedBox(height: 4),
+              Text(
+                AppConstants.organizationName,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: AppColors.goldDark,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 48),
               Text(
                 'مرحباً بك',

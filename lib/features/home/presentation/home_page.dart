@@ -4,6 +4,7 @@ import 'package:checkin_flutter/core/services/device_identity_service.dart';
 import 'package:checkin_flutter/core/services/location_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:checkin_flutter/core/widgets/app_logo.dart';
 import 'package:checkin_flutter/core/theme/app_colors.dart';
 
 class HomePage extends ConsumerStatefulWidget {
@@ -77,57 +78,39 @@ class _HomePageState extends ConsumerState<HomePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'مرحباً،',
-            style: TextStyle(
-              fontSize: 16,
-              color: AppColors.surface.withValues(alpha: 0.9),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            profileName?.trim().isNotEmpty == true
-                ? profileName!
-                : state.employeeName.isEmpty
-                ? 'الموظف'
-                : state.employeeName,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: AppColors.surface,
-            ),
-          ),
-          const SizedBox(height: 16),
-          if (state.shiftInfo.isNotEmpty)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: AppColors.surface.withValues(alpha: 0.5),
-                ),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.access_time,
-                    size: 16,
-                    color: AppColors.surface,
-                  ),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      state.shiftInfo,
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'مرحباً،',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.surface.withValues(alpha: 0.9),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      profileName?.trim().isNotEmpty == true
+                          ? profileName!
+                          : state.employeeName.isEmpty
+                          ? 'الموظف'
+                          : state.employeeName,
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                         color: AppColors.surface,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+              const SizedBox(width: 12),
+              const AppLogoBadge(size: 68),
+            ],
+          ),
           const SizedBox(height: 20),
           Center(
             child: Column(

@@ -64,8 +64,6 @@ jobs:
     name: Build iOS
     runs-on: macos-latest
     needs: analyze-and-test
-    # Feature branches only need the Android test build.
-    if: ${{ !startsWith(github.ref, 'refs/heads/feature/') }}
     steps:
       - uses: actions/checkout@v4
 

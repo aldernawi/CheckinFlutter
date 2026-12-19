@@ -1,5 +1,6 @@
 import 'package:checkin_flutter/features/auth/auth_repository.dart';
 import 'package:checkin_flutter/core/services/external_link_service.dart';
+import 'package:checkin_flutter/core/widgets/app_logo.dart';
 import 'package:checkin_flutter/core/theme/app_colors.dart';
 import 'package:checkin_flutter/features/profile/profile_provider.dart';
 import 'package:flutter/material.dart';
@@ -62,15 +63,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
             : ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
-                  const CircleAvatar(
-                    radius: 50,
-                    backgroundColor: AppColors.primary,
-                    child: Icon(
-                      Icons.person,
-                      size: 50,
-                      color: AppColors.surface,
-                    ),
-                  ),
+                  const Center(child: AppLogoBadge(size: 110)),
                   const SizedBox(height: 16),
                   Text(
                     employee.fullNameAr?.trim().isNotEmpty == true

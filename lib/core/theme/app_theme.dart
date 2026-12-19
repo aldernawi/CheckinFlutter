@@ -125,13 +125,14 @@ class AppTheme {
         foregroundColor: AppColors.surface,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
-        indicatorColor: AppColors.primary.withValues(alpha: 0.12),
+        backgroundColor: AppColors.navy,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: AppColors.gold,
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
             color: states.contains(WidgetState.selected)
-                ? AppColors.primary
-                : AppColors.textSecondary,
+                ? AppColors.gold
+                : AppColors.surface.withValues(alpha: 0.75),
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w500,
@@ -140,8 +141,8 @@ class AppTheme {
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? AppColors.primary
-                : AppColors.textSecondary,
+                ? AppColors.navy
+                : AppColors.surface.withValues(alpha: 0.75),
           ),
         ),
       ),
