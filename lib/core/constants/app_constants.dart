@@ -1,7 +1,7 @@
 class AppConstants {
   const AppConstants._();
 
-  static const String appName = 'Dwamy'
+  static const String appName = 'Dwamy';
   static const String organizationName = 'المؤسسة الوطنية للتعدين';
   static const String fontFamily = 'Tajawal';
   static const Duration networkTimeout = Duration(seconds: 30);
