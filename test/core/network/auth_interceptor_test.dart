@@ -129,7 +129,7 @@ void main() {
         .get<Object>('api/v1/attendance/status', converter: (v) => v)
         .timeout(const Duration(seconds: 5));
 
-    expect(response.success, isTrue);
+    expect(response.success, isTrue, reason: '${server.paths} $stored ${response.error?.message}');
     expect(stored[StorageKeys.refreshToken], 'new-refresh');
   });
 
@@ -155,7 +155,7 @@ void main() {
 
     expect(response.success, isFalse);
     expect(server.paths.where((p) => p == ApiRoutes.refresh), hasLength(1));
-    expect(stored.containsKey(StorageKeys.accessToken), isFalse);
+    expect(stored.containsKey(StorageKeys.accessToken), isFalse, reason: '${server.paths} $stored');
   });
 
   test('a failed sign-in returns the server message without refreshing', () async {
