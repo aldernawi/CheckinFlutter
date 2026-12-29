@@ -185,7 +185,8 @@ class AuthInterceptor extends Interceptor {
     if (token?.isNotEmpty == true) {
       request.headers['Authorization'] = 'Bearer $token';
     }
-    request.extra[_retriedKey] = true;
+    // The default extra map is read-only, so replace it rather than edit it.
+    request.extra = {...request.extra, _retriedKey: true};
 
     try {
       final response = await ref.read(dioProvider).fetch(request);
