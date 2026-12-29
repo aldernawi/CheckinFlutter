@@ -1,12 +1,16 @@
 import 'dart:async';
 
 import 'package:checkin_flutter/core/models/attendance_models.dart';
+import 'package:checkin_flutter/core/services/device_identity_service.dart';
+import 'package:checkin_flutter/core/services/location_service.dart';
 import 'package:checkin_flutter/features/attendance/attendance_repository.dart';
 import 'package:checkin_flutter/offline/queue/offline_queue_item.dart';
 import 'package:checkin_flutter/offline/queue/offline_queue_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum HomeLoadStatus { idle, loading, success, error }
+
+const idleLocationStatus = 'يُحدَّد موقعك عند تسجيل الحضور أو الانصراف';
 
 class HomeState {
   const HomeState({
@@ -20,7 +24,7 @@ class HomeState {
     this.isCheckedOut = false,
     this.checkInTime,
     this.checkOutTime,
-    this.locationStatus = 'جاري تحديد الموقع...',
+    this.locationStatus = idleLocationStatus,
     this.locationName = '',
     this.distanceText = '',
     this.isWithinRange = false,
@@ -65,6 +69,7 @@ class HomeState {
     bool? isLocationLoading,
     bool? isActionLoading,
     String? errorMessage,
+    bool clearError = false,
   }) {
     return HomeState(
       status: status ?? this.status,
@@ -83,17 +88,27 @@ class HomeState {
       isWithinRange: isWithinRange ?? this.isWithinRange,
       isLocationLoading: isLocationLoading ?? this.isLocationLoading,
       isActionLoading: isActionLoading ?? this.isActionLoading,
-      errorMessage: errorMessage,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
     );
   }
 }
 
 class HomeNotifier extends StateNotifier<HomeState> {
-  HomeNotifier(this._attendanceRepo, this._offlineQueue)
-    : super(const HomeState(status: HomeLoadStatus.idle));
+  HomeNotifier(
+    this._attendanceRepo,
+    this._offlineQueue,
+    this._locationService,
+    this._deviceIdentity,
+  ) : super(const HomeState(status: HomeLoadStatus.idle));
 
   final AttendanceRepository _attendanceRepo;
   final OfflineQueueRepository _offlineQueue;
+  final LocationService _locationService;
+  final DeviceIdentityService _deviceIdentity;
+
+  /// Upper bound for one check-in or check-out, so the button can never
+  /// spin forever whatever the network or GPS does.
+  static const actionTimeout = Duration(minutes: 2);
   Timer? _timeTimer;
 
   Future<void> initialize() async {
@@ -176,14 +191,61 @@ class HomeNotifier extends StateNotifier<HomeState> {
     await _loadAttendanceStatus();
   }
 
+  /// Locates the device and records a check-in or check-out.
+  ///
+  /// Every outcome ends with the loading state cleared and the result shown
+  /// in the location card and status message.
+  Future<void> attendanceAction() async {
+    if (state.isActionLoading) return;
+    state = state.copyWith(
+      isActionLoading: true,
+      isLocationLoading: true,
+      locationStatus: 'جاري تحديد الموقع...',
+      locationName: '',
+      distanceText: '',
+      isWithinRange: false,
+      clearError: true,
+    );
+
+    try {
+      await _locateAndRecord().timeout(actionTimeout);
+    } on TimeoutException {
+      _fail('انتهت مهلة العملية. تحقق من الاتصال وحاول مرة أخرى.');
+    } catch (error) {
+      _fail(error.toString().replaceFirst('Exception: ', ''));
+    } finally {
+      state = state.copyWith(isActionLoading: false, isLocationLoading: false);
+    }
+  }
+
+  void _fail(String message) {
+    state = state.copyWith(
+      locationStatus: state.isWithinRange ? null : message,
+      errorMessage: message,
+    );
+  }
+
+  Future<void> _locateAndRecord() async {
+    final position = await _locationService.getCurrentLocation();
+    state = state.copyWith(
+      isLocationLoading: false,
+      locationStatus: 'جاري التحقق من نطاق موقع العمل...',
+    );
+    final device = await _deviceIdentity.getIdentity();
+    await performAttendanceAction(
+      latitude: position.latitude,
+      longitude: position.longitude,
+      accuracy: position.accuracy,
+      deviceId: device.id,
+    );
+  }
+
   Future<void> performAttendanceAction({
     required double latitude,
     required double longitude,
     required double accuracy,
     required String deviceId,
   }) async {
-    state = state.copyWith(isActionLoading: true);
-
     final nearby = await _attendanceRepo.getNearbyLocations(
       latitude,
       longitude,
@@ -294,5 +356,7 @@ final homeProvider = StateNotifierProvider<HomeNotifier, HomeState>(
   (ref) => HomeNotifier(
     ref.watch(attendanceRepositoryProvider),
     ref.watch(offlineQueueRepositoryProvider),
+    ref.watch(locationServiceProvider),
+    ref.watch(deviceIdentityServiceProvider),
   ),
 );

@@ -66,7 +66,24 @@ class AuthRepository {
     );
   }
 
+  /// Tells the server this device has signed out, so it stops counting
+  /// toward the employee's device limit, then clears the local session.
+  /// The local sign-out happens even if the server cannot be reached.
   Future<void> logout() async {
+    try {
+      final deviceId = await _storage.read(StorageKeys.deviceInstallationId);
+      await _apiClient
+          .post<bool>(
+            ApiRoutes.logout,
+            queryParameters: {
+              if (deviceId?.isNotEmpty == true) 'deviceId': deviceId,
+            },
+            converter: (value) => value is bool ? value : true,
+          )
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {
+      // Signing out locally must never be blocked by the network.
+    }
     await _sessionNotifier.logout();
   }
 

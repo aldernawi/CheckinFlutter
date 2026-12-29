@@ -25,6 +25,22 @@ final dioProvider = Provider<Dio>((ref) {
   return dio;
 });
 
+/// A client without the auth interceptor, used only to renew the session.
+///
+/// The refresh call must not go through [AuthInterceptor]: when the server
+/// rejects the refresh with 401, the interceptor would wait for the refresh
+/// that is already running, and every request would hang forever.
+final refreshDioProvider = Provider<Dio>((ref) {
+  return Dio(
+    BaseOptions(
+      baseUrl: AppEnvironment.apiBaseUrl,
+      connectTimeout: AppConstants.networkTimeout,
+      receiveTimeout: AppConstants.networkTimeout,
+      sendTimeout: AppConstants.networkTimeout,
+    ),
+  );
+});
+
 class ApiClient {
   ApiClient(this._dio);
 
@@ -140,6 +156,22 @@ class AuthInterceptor extends Interceptor {
       return;
     }
 
+    final request = err.requestOptions;
+    // A failed sign-in is a wrong password or a refused device, not an
+    // expired session: return the server's message as it is.
+    if (_isAuthEndpoint(request.path)) {
+      handler.next(err);
+      return;
+    }
+
+    // Already retried with a fresh token and still refused: the session is
+    // no longer valid (for example the device was revoked).
+    if (request.extra[_retriedKey] == true) {
+      await ref.read(authSessionProvider.notifier).expireSession();
+      handler.next(err);
+      return;
+    }
+
     final refreshed = await _refreshToken();
     if (!refreshed) {
       await ref.read(authSessionProvider.notifier).expireSession();
@@ -147,13 +179,13 @@ class AuthInterceptor extends Interceptor {
       return;
     }
 
-    final request = err.requestOptions;
     final storage = ref.read(secureStorageServiceProvider);
     final token = await storage.read(StorageKeys.accessToken);
 
     if (token?.isNotEmpty == true) {
       request.headers['Authorization'] = 'Bearer $token';
     }
+    request.extra[_retriedKey] = true;
 
     try {
       final response = await ref.read(dioProvider).fetch(request);
@@ -161,6 +193,13 @@ class AuthInterceptor extends Interceptor {
     } on DioException catch (retryError) {
       handler.next(retryError);
     }
+  }
+
+  static const _retriedKey = 'authRetried';
+
+  static bool _isAuthEndpoint(String path) {
+    final normalized = path.startsWith('/') ? path.substring(1) : path;
+    return normalized == ApiRoutes.login || normalized == ApiRoutes.refresh;
   }
 
   Future<bool> _refreshToken() async {
@@ -182,14 +221,13 @@ class AuthInterceptor extends Interceptor {
       }
 
       final response = await ref
-          .read(dioProvider)
+          .read(refreshDioProvider)
           .post(
             ApiRoutes.refresh,
             data: {
               'accessToken': accessToken ?? '',
               'refreshToken': refreshToken,
             },
-            options: Options(headers: {'Authorization': null}),
           );
 
       final payload = response.data;
