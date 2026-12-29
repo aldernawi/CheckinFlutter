@@ -10,7 +10,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum HomeLoadStatus { idle, loading, success, error }
 
-const idleLocationStatus = 'يُحدَّد موقعك عند تسجيل الحضور أو الانصراف';
+const idleLocationStatus = 'جاري تحديد الموقع...';
+
+/// How far to search for work sites, so the nearest one can be shown even
+/// when the employee is far away. The server's own default is 5 km.
+const nearbySearchRadiusKm = 50.0;
+
+String formatDistance(double meters) {
+  if (meters < 1000) return '${meters.round()} م';
+  final km = meters / 1000;
+  return '${km.toStringAsFixed(km < 10 ? 1 : 0)} كم';
+}
 
 class HomeState {
   const HomeState({
@@ -114,8 +124,104 @@ class HomeNotifier extends StateNotifier<HomeState> {
   Future<void> initialize() async {
     state = state.copyWith(status: HomeLoadStatus.loading);
     _startTimeUpdater();
+    unawaited(checkLocation());
     await _loadAttendanceStatus();
     state = state.copyWith(status: HomeLoadStatus.success);
+  }
+
+  /// Each location update gets a number, so a slow earlier check cannot
+  /// overwrite the result of a newer one.
+  int _locationRequest = 0;
+
+  /// Finds the device, then shows the nearest work site, the distance to it
+  /// and whether attendance can be recorded from here.
+  Future<void> checkLocation() async {
+    if (state.isActionLoading) return;
+    final request = ++_locationRequest;
+    state = state.copyWith(
+      isLocationLoading: true,
+      locationStatus: 'جاري تحديد الموقع...',
+    );
+    try {
+      final position = await _locationService.getCurrentLocation();
+      if (request != _locationRequest) return;
+      state = state.copyWith(locationStatus: 'جاري حساب المسافة...');
+      final nearby = await _attendanceRepo
+          .getNearbyLocations(
+            position.latitude,
+            position.longitude,
+            radiusKm: nearbySearchRadiusKm,
+          )
+          .timeout(const Duration(seconds: 45));
+      if (request != _locationRequest) return;
+      if (!nearby.success) {
+        _showLocationProblem(
+          nearby.error?.message ?? 'تعذر التحقق من موقع العمل',
+        );
+        return;
+      }
+      _showRange(nearby.data?.items ?? const []);
+    } on TimeoutException {
+      if (request == _locationRequest) {
+        _showLocationProblem('انتهت مهلة الاتصال. اسحب للأسفل للمحاولة مجدداً.');
+      }
+    } catch (error) {
+      if (request == _locationRequest) {
+        _showLocationProblem(error.toString().replaceFirst('Exception: ', ''));
+      }
+    } finally {
+      if (request == _locationRequest && !state.isActionLoading) {
+        state = state.copyWith(isLocationLoading: false);
+      }
+    }
+  }
+
+  void _showLocationProblem(String message) {
+    state = state.copyWith(
+      isWithinRange: false,
+      locationStatus: message,
+      locationName: '',
+      distanceText: '',
+    );
+  }
+
+  /// Shows the nearest site and the range result. Returns the site the
+  /// employee is inside, if any.
+  NearbyLocationDto? _showRange(List<NearbyLocationDto> items) {
+    if (items.isEmpty) {
+      _showLocationProblem(
+        'لا يوجد موقع عمل ضمن ${nearbySearchRadiusKm.round()} كم منك',
+      );
+      return null;
+    }
+    final inside = items.where((item) => item.isWithinRange).toList();
+    final site = inside.isNotEmpty ? inside.first : items.first;
+    final name = site.nameAr?.trim().isNotEmpty == true
+        ? site.nameAr!
+        : site.name;
+    final distance = formatDistance(site.distanceInMeters);
+    final action = state.isCheckedIn ? 'الانصراف' : 'الحضور';
+
+    if (inside.isNotEmpty) {
+      state = state.copyWith(
+        isWithinRange: true,
+        locationStatus: _insideRangeStatus(),
+        locationName: name,
+        distanceText: 'تبعد $distance عن الموقع',
+      );
+      return site;
+    }
+
+    final remaining = formatDistance(
+      (site.distanceInMeters - site.radiusInMeters).clamp(0, double.infinity),
+    );
+    state = state.copyWith(
+      isWithinRange: false,
+      locationStatus: 'خارج النطاق، لا يمكنك تسجيل $action',
+      locationName: 'أقرب موقع: $name',
+      distanceText: 'تبعد $distance، اقترب $remaining لتصبح داخل النطاق',
+    );
+    return null;
   }
 
   void _startTimeUpdater() {
@@ -187,8 +293,13 @@ class HomeNotifier extends StateNotifier<HomeState> {
     }
   }
 
+  String _insideRangeStatus() {
+    if (state.isCheckedOut) return 'أنت داخل نطاق موقع العمل';
+    return 'داخل النطاق، يمكنك تسجيل ${state.isCheckedIn ? 'الانصراف' : 'الحضور'}';
+  }
+
   Future<void> refresh() async {
-    await _loadAttendanceStatus();
+    await Future.wait([_loadAttendanceStatus(), checkLocation()]);
   }
 
   /// Locates the device and records a check-in or check-out.
@@ -197,6 +308,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
   /// in the location card and status message.
   Future<void> attendanceAction() async {
     if (state.isActionLoading) return;
+    _locationRequest++;
     state = state.copyWith(
       isActionLoading: true,
       isLocationLoading: true,
@@ -249,26 +361,19 @@ class HomeNotifier extends StateNotifier<HomeState> {
     final nearby = await _attendanceRepo.getNearbyLocations(
       latitude,
       longitude,
+      radiusKm: nearbySearchRadiusKm,
     );
-    final locations =
-        nearby.data?.items.where((item) => item.isWithinRange).toList() ??
-        const [];
-    final location = locations.isEmpty ? null : locations.first;
-    if (!nearby.success || location == null) {
-      state = state.copyWith(
-        isActionLoading: false,
-        isWithinRange: false,
-        locationStatus: nearby.error?.message ?? 'أنت خارج نطاق موقع العمل',
-        errorMessage: nearby.error?.message ?? 'أنت خارج نطاق موقع العمل',
-      );
+    if (!nearby.success) {
+      final message = nearby.error?.message ?? 'تعذر التحقق من موقع العمل';
+      _showLocationProblem(message);
+      state = state.copyWith(errorMessage: message);
       return;
     }
-    state = state.copyWith(
-      isWithinRange: true,
-      locationName: location.nameAr ?? location.name,
-      distanceText: '${location.distanceInMeters.toStringAsFixed(0)} م',
-      locationStatus: 'داخل نطاق ${location.nameAr ?? location.name}',
-    );
+    final location = _showRange(nearby.data?.items ?? const []);
+    if (location == null) {
+      state = state.copyWith(errorMessage: state.locationStatus);
+      return;
+    }
 
     final request = CheckinRequest(
       latitude: latitude,
@@ -315,7 +420,11 @@ class HomeNotifier extends StateNotifier<HomeState> {
       }
     }
 
-    state = state.copyWith(isActionLoading: false);
+    // The next step changed (check-in done, check-out next): say so.
+    state = state.copyWith(
+      isActionLoading: false,
+      locationStatus: state.isWithinRange ? _insideRangeStatus() : null,
+    );
   }
 
   Future<bool> _queueIfNetworkFailure(

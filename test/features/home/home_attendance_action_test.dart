@@ -1,3 +1,5 @@
+import 'package:checkin_flutter/core/models/attendance_models.dart';
+import 'package:checkin_flutter/core/network/api_response.dart';
 import 'package:checkin_flutter/core/services/device_identity_service.dart';
 import 'package:checkin_flutter/core/services/location_service.dart';
 import 'package:checkin_flutter/features/attendance/attendance_repository.dart';
@@ -48,6 +50,44 @@ class _ThrowingAttendance implements AttendanceRepository {
       Future<Never>.error(Exception('خطأ غير متوقع'));
 }
 
+/// Returns one work site at [distance] metres with a 100 m radius.
+class _SiteAt implements AttendanceRepository {
+  _SiteAt(this.distance);
+
+  final double distance;
+  double? requestedRadiusKm;
+
+  @override
+  Future<ApiResponse<NearbyLocationsResponse>> getNearbyLocations(
+    double lat,
+    double lng, {
+    double? radiusKm,
+  }) async {
+    requestedRadiusKm = radiusKm;
+    return ApiResponse(
+      success: true,
+      data: NearbyLocationsResponse(
+        items: [
+          NearbyLocationDto(
+            id: 'site-1',
+            name: 'Head office',
+            nameAr: 'المقر الرئيسي',
+            type: 0,
+            latitude: 32.9,
+            longitude: 13.2,
+            radiusInMeters: 100,
+            distanceInMeters: distance,
+            isWithinRange: distance <= 100,
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class _UnusedQueue implements OfflineQueueRepository {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -84,5 +124,52 @@ void main() {
 
     expect(notifier.state.isActionLoading, isFalse);
     expect(notifier.state.errorMessage, 'خطأ غير متوقع');
+  });
+
+  test('opening the app shows the distance and that check-in is possible', () async {
+    final attendance = _SiteAt(35);
+    final notifier = HomeNotifier(
+      attendance,
+      _UnusedQueue(),
+      _FixedLocation(),
+      _Device(),
+    );
+    addTearDown(notifier.dispose);
+
+    await notifier.checkLocation();
+
+    expect(notifier.state.isWithinRange, isTrue);
+    expect(notifier.state.isLocationLoading, isFalse);
+    expect(notifier.state.locationStatus, 'داخل النطاق، يمكنك تسجيل الحضور');
+    expect(notifier.state.locationName, 'المقر الرئيسي');
+    expect(notifier.state.distanceText, 'تبعد 35 م عن الموقع');
+    expect(attendance.requestedRadiusKm, nearbySearchRadiusKm);
+  });
+
+  test('far from the site it shows how much closer to get', () async {
+    final notifier = HomeNotifier(
+      _SiteAt(1350),
+      _UnusedQueue(),
+      _FixedLocation(),
+      _Device(),
+    );
+    addTearDown(notifier.dispose);
+
+    await notifier.checkLocation();
+
+    expect(notifier.state.isWithinRange, isFalse);
+    expect(notifier.state.locationStatus, 'خارج النطاق، لا يمكنك تسجيل الحضور');
+    expect(notifier.state.locationName, 'أقرب موقع: المقر الرئيسي');
+    expect(
+      notifier.state.distanceText,
+      'تبعد 1.4 كم، اقترب 1.3 كم لتصبح داخل النطاق',
+    );
+  });
+
+  test('distances are shown in metres then kilometres', () {
+    expect(formatDistance(8.4), '8 م');
+    expect(formatDistance(999), '999 م');
+    expect(formatDistance(2500), '2.5 كم');
+    expect(formatDistance(23400), '23 كم');
   });
 }

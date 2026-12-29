@@ -40,13 +40,15 @@ class AttendanceRepository {
 
   Future<ApiResponse<NearbyLocationsResponse>> getNearbyLocations(
     double lat,
-    double lng,
-  ) {
+    double lng, {
+    double? radiusKm,
+  }) {
     return _apiClient.get<NearbyLocationsResponse>(
       ApiRoutes.nearbyLocations,
       queryParameters: {
         'latitude': lat.toString(),
         'longitude': lng.toString(),
+        if (radiusKm != null) 'radiusKm': radiusKm.toString(),
       },
       converter: (value) => value is Map<String, dynamic>
           ? NearbyLocationsResponse.fromJson(value)

@@ -12,14 +12,31 @@ class HomePage extends ConsumerStatefulWidget {
   ConsumerState<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends ConsumerState<HomePage> {
+class _HomePageState extends ConsumerState<HomePage>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(homeProvider.notifier).initialize();
       ref.read(profileProvider.notifier).loadProfile();
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// The employee may have walked to or from the site while the app was in
+  /// the background, so check the distance again when it comes back.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState lifecycle) {
+    if (lifecycle == AppLifecycleState.resumed) {
+      ref.read(homeProvider.notifier).checkLocation();
+    }
   }
 
   @override
@@ -138,8 +155,14 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   Widget _buildLocationCard(HomeState state) {
+    final outOfRange =
+        !state.isWithinRange &&
+        !state.isLocationLoading &&
+        state.distanceText.isNotEmpty;
     final statusColor = state.isWithinRange
         ? AppColors.success
+        : outOfRange
+        ? AppColors.danger
         : AppColors.disabled;
 
     return Card(
@@ -185,6 +208,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                     child: Icon(
                       state.isWithinRange
                           ? Icons.check
+                          : outOfRange
+                          ? Icons.location_off_outlined
                           : Icons.location_searching,
                       color: AppColors.surface,
                       size: 24,
@@ -200,7 +225,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
-                            color: statusColor,
+                            color: AppColors.semanticText(statusColor),
                           ),
                         ),
                         if (state.locationName.isNotEmpty)
