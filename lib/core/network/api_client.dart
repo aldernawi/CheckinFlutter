@@ -21,7 +21,7 @@ final dioProvider = Provider<Dio>((ref) {
 
   final dio = Dio(options);
   dio.interceptors.add(PrettyDioLogger(requestBody: true, responseBody: false));
-  dio.interceptors.add(AuthInterceptor(ref));
+  dio.interceptors.add(AuthInterceptor(ref, dio));
   return dio;
 });
 
@@ -126,9 +126,13 @@ final apiClientProvider = Provider<ApiClient>((ref) {
 });
 
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor(this.ref);
+  AuthInterceptor(this.ref, this._dio);
 
   final Ref ref;
+
+  /// The client this interceptor belongs to, used to repeat a request.
+  /// Reading dioProvider here would make the provider depend on itself.
+  final Dio _dio;
   Completer<bool>? _refreshCompleter;
 
   @override
@@ -189,7 +193,7 @@ class AuthInterceptor extends Interceptor {
     request.extra = {...request.extra, _retriedKey: true};
 
     try {
-      final response = await ref.read(dioProvider).fetch(request);
+      final response = await _dio.fetch(request);
       handler.resolve(response);
     } on DioException catch (retryError) {
       handler.next(retryError);
