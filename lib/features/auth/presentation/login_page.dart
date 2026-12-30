@@ -1,4 +1,5 @@
 import 'package:checkin_flutter/core/constants/app_constants.dart';
+import 'package:checkin_flutter/core/network/auth_session_manager.dart';
 import 'package:checkin_flutter/core/services/device_identity_service.dart';
 import 'package:checkin_flutter/core/validation/national_id.dart';
 import 'package:checkin_flutter/core/widgets/app_logo.dart';
@@ -112,6 +113,23 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 onChanged: (v) =>
                     ref.read(loginProvider.notifier).updatePassword(v),
               ),
+              if (ref.watch(authSessionProvider).timedOut &&
+                  state.status != LoginStateStatus.error) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.warningSoft,
+                    border: Border.all(color: AppColors.warning),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text(
+                    sessionTimedOutMessage,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.warningText, fontSize: 13),
+                  ),
+                ),
+              ],
               if (state.status == LoginStateStatus.error) ...[
                 const SizedBox(height: 12),
                 Container(

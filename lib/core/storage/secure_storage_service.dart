@@ -9,6 +9,7 @@ class StorageKeys {
   static const employeeData = 'employee_data';
   static const userRoleSet = 'user_role_set';
   static const deviceInstallationId = 'device_installation_id';
+  static const sessionStartedAt = 'session_started_at';
 }
 
 final secureStorageProvider = Provider<FlutterSecureStorage>(
@@ -32,6 +33,7 @@ class SecureStorageService {
     await _storage.delete(key: StorageKeys.refreshToken);
     await _storage.delete(key: StorageKeys.employeeData);
     await _storage.delete(key: StorageKeys.userRoleSet);
+    await _storage.delete(key: StorageKeys.sessionStartedAt);
   }
 }
 
