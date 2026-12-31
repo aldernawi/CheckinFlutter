@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:checkin_flutter/core/models/attendance_models.dart';
+import 'package:checkin_flutter/core/notifications/attendance_reminder_service.dart';
 import 'package:checkin_flutter/core/services/device_identity_service.dart';
 import 'package:checkin_flutter/core/services/location_service.dart';
 import 'package:checkin_flutter/features/attendance/attendance_repository.dart';
@@ -108,8 +109,12 @@ class HomeNotifier extends StateNotifier<HomeState> {
     this._attendanceRepo,
     this._offlineQueue,
     this._locationService,
-    this._deviceIdentity,
-  ) : super(const HomeState(status: HomeLoadStatus.idle));
+    this._deviceIdentity, {
+    AttendanceReminderService? reminders,
+  }) : _reminders = reminders,
+       super(const HomeState(status: HomeLoadStatus.idle));
+
+  final AttendanceReminderService? _reminders;
 
   final AttendanceRepository _attendanceRepo;
   final OfflineQueueRepository _offlineQueue;
@@ -125,6 +130,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
     state = state.copyWith(status: HomeLoadStatus.loading);
     _startTimeUpdater();
     unawaited(checkLocation());
+    unawaited(_reminders?.requestPermission());
     await _loadAttendanceStatus();
     state = state.copyWith(status: HomeLoadStatus.success);
   }
@@ -290,6 +296,9 @@ class HomeNotifier extends StateNotifier<HomeState> {
             : null,
         shiftInfo: shiftStr,
       );
+      // Reschedule with today's state: a reminder already acted on is
+      // dropped, and the days ahead follow the current shift times.
+      unawaited(_reminders?.syncWith(data));
     }
   }
 
@@ -467,5 +476,6 @@ final homeProvider = StateNotifierProvider<HomeNotifier, HomeState>(
     ref.watch(offlineQueueRepositoryProvider),
     ref.watch(locationServiceProvider),
     ref.watch(deviceIdentityServiceProvider),
+    reminders: ref.watch(attendanceReminderServiceProvider),
   ),
 );

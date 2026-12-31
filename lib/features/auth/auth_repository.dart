@@ -1,6 +1,7 @@
 import 'package:checkin_flutter/core/models/device_models.dart';
 import 'package:checkin_flutter/core/models/employee_dto.dart';
 import 'package:checkin_flutter/core/models/login_models.dart';
+import 'package:checkin_flutter/core/notifications/attendance_reminder_service.dart';
 import 'package:checkin_flutter/core/network/api_client.dart';
 import 'package:checkin_flutter/core/network/api_routes.dart';
 import 'package:checkin_flutter/core/network/auth_session_manager.dart';
@@ -9,8 +10,14 @@ import 'package:checkin_flutter/core/storage/employee_cache.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AuthRepository {
-  AuthRepository(this._apiClient, this._storage, this._sessionNotifier);
+  AuthRepository(
+    this._apiClient,
+    this._storage,
+    this._sessionNotifier, {
+    AttendanceReminderService? reminders,
+  }) : _reminders = reminders;
 
+  final AttendanceReminderService? _reminders;
   final ApiClient _apiClient;
   final SecureStorageService _storage;
   final AuthSessionNotifier _sessionNotifier;
@@ -84,6 +91,9 @@ class AuthRepository {
     } catch (_) {
       // Signing out locally must never be blocked by the network.
     }
+    // Choosing to sign out stops this employee's reminders on this phone.
+    // An automatic sign-out after 30 minutes keeps them.
+    await _reminders?.cancelAll();
     await _sessionNotifier.logout();
   }
 
@@ -131,5 +141,6 @@ final authRepositoryProvider = Provider<AuthRepository>(
     ref.watch(apiClientProvider),
     ref.watch(secureStorageServiceProvider),
     ref.watch(authSessionProvider.notifier),
+    reminders: ref.watch(attendanceReminderServiceProvider),
   ),
 );
